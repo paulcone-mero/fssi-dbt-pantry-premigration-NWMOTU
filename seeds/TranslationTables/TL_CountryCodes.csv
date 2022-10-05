@@ -1,0 +1,274 @@
+PG_CountryCode,SF_CountryCode,CountryName
+,BOL,"Bolivia, Plurinational State of"
+,COD,"Congo, the Democratic Republic of the"
+,IRN,"Iran, Islamic Republic of"
+,PRK,"Korea, Democratic People's Republic of"
+KOR,KOR,"Korea, Republic of"
+,MKD,"Macedonia, the former Yugoslav Republic of"
+,FSM,"Micronesia, Federated States of"
+,MDA,"Moldova, Republic of"
+,PSE,"Palestine, State of"
+,SHN,"Saint Helena, Ascension and Tristan da Cunha"
+AF,AFG,Afghanistan
+,ALA,Aland Islands
+,ALB,Albania
+,DZA,Algeria
+,ASM,American Samoa
+,AND,Andorra
+,AGO,Angola
+,AIA,Anguilla
+,ATA,Antarctica
+,ATG,Antigua and Barbuda
+AR,ARG,Argentina
+,ARM,Armenia
+,ABW,Aruba
+AU,AUS,Australia
+,AUT,Austria
+,AZE,Azerbaijan
+,BHS,Bahamas
+,BHR,Bahrain
+BANG,BGD,Bangladesh
+BGD,BGD,Bangladesh
+,BRB,Barbados
+,BLR,Belarus
+,BEL,Belgium
+,BLZ,Belize
+,BEN,Benin
+,BMU,Bermuda
+BTN,BTN,Bhutan
+BT,BTN,Bhutan
+,VEN,Bolivarian Republic of Venezuela
+,BIH,Bosnia and Herzegovina
+,BWA,Botswana
+,BVT,Bouvet Island
+BRA,BRA,Brazil
+BR,BRA,Brazil
+,IOT,British Indian Ocean Territory
+,VGB,British Virgin Islands
+,BRN,Brunei Darussalam
+,BGR,Bulgaria
+,BFA,Burkina Faso
+,BDI,Burundi
+,KHM,Cambodia
+,CMR,Cameroon
+CA,CAN,Canada
+,CPV,Cape Verde
+,CYM,Cayman Islands
+,CAF,Central African Republic
+,TCD,Chad
+CL,CHL,Chile
+CN,CHN,China
+,CXR,Christmas Island
+,CCK,Cocos (Keeling) Islands
+COL,COL,Colombia
+,COM,Comoros
+,COG,Congo
+,COK,Cook Islands
+,CRI,Costa Rica
+,CIV,Cote d'Ivoire
+,HRV,Croatia
+,CUB,Cuba
+,CYP,Cyprus
+CZ,CZE,Czech Republic
+DN,DNK,Denmark
+,DJI,Djibouti
+,DMA,Dominica
+,DOM,Dominican Republic
+,ECU,Ecuador
+EG,EGY,Egypt
+SLV,SLV,El Salvador
+,GNQ,Equatorial Guinea
+ERI,ERI,Eritrea
+,EST,Estonia
+ET,ETH,Ethiopia
+,FLK,Falkland Islands (Malvinas)
+,FRO,Faroe Islands
+FJ,FJI,Fiji
+FJI,FJI,Fiji
+,FIN,Finland
+FR,FRA,France
+,GUF,French Guiana
+,PYF,French Polynesia
+,ATF,French Southern Territories
+,GAB,Gabon
+,GMB,Gambia
+GEO,GEO,Georgia
+,DEU,Germany
+GH,GHA,Ghana
+,GIB,Gibraltar
+,GRC,Greece
+,GRL,Greenland
+,GRD,Grenada
+,GLP,Guadeloupe
+,GUM,Guam
+,GTM,Guatemala
+,GGY,Guernsey
+,GIN,Guinea
+,GNB,Guinea-Bissau
+,GUY,Guyana
+,HTI,Haiti
+,HMD,Heard Island and McDonald Islands
+,VAT,Holy See (Vatican City State)
+,HND,Honduras
+,HKG,Hong Kong
+,HUN,Hungary
+,ISL,Iceland
+IN,IND,India
+IND,IND,India
+IDN,IDN,Indonesia
+,IRQ,Iraq
+IRL,IRL,Ireland
+,IMN,Isle of Man
+,ISR,Israel
+,ITA,Italy
+,JAM,Jamaica
+JP,JPN,Japan
+,JEY,Jersey
+,JOR,Jordan
+,KAZ,Kazakhstan
+KAZ,KAZ,Kazakhstan
+,KEN,Kenya
+KIR,KIR,Kiribati
+,KWT,Kuwait
+KWT,KWT,Kuwait
+,KGZ,Kyrgyzstan
+,LAO,Lao People's Democratic Republic
+,LVA,Latvia
+,LBN,Lebanon
+,LSO,Lesotho
+,LBR,Liberia
+,LBY,Libyan Arab Jamahiriya
+,LIE,Liechtenstein
+,LTU,Lithuania
+,LUX,Luxembourg
+,MAC,Macao
+,MDG,Madagascar
+,MWI,Malawi
+MY,MYS,Malaysia
+,MDV,Maldives
+,MLI,Mali
+,MLT,Malta
+,MHL,Marshall Islands
+,MTQ,Martinique
+,MRT,Mauritania
+,MUS,Mauritius
+,MYT,Mayotte
+,MEX,Mexico
+MEX,MEX,Mexico
+,MCO,Monaco
+,MNG,Mongolia
+,MNE,Montenegro
+,MSR,Montserrat
+,MAR,Morocco
+,MOZ,Mozambique
+,MMR,Myanmar
+NMR,NMR,Myanmar
+NAM,NAM,Nambia
+,NAM,Namibia
+,NRU,Nauru
+NP,NPL,Nepal
+NEPAL,NPL,Nepal
+DE,NLD,Netherlands
+NLD,NLD,Netherlands
+,ANT,Netherlands Antilles
+,NCL,New Caledonia
+NEW ZEALAND,NZL,New Zealand
+NZ,NZL,New Zealand
+NZL,NZL,New Zealand
+,NIC,Nicaragua
+,NER,Niger
+NGA,NGA,Nigeria
+NIGERIA,NGA,Nigeria
+,NIU,Niue
+,NFK,Norfolk Island
+,MNP,Northern Mariana Islands
+,NOR,Norway
+,OMN,Oman
+PAK,PAK,Pakistan
+PK,PAK,Pakistan
+,PLW,Palau
+,PAN,Panama
+,PNG,Papua New Guinea
+,PRY,Paraguay
+,PER,Peru
+PH,PHL,Philippines
+,PCN,Pitcairn
+,POL,Poland
+POL,POL,Poland
+,PRT,Portugal
+,PRI,Puerto Rico
+,QAT,Qatar
+,REU,Reunion
+ROU,ROU,Romania
+,ROU,Romania
+RU,RUS,Russian Federation
+,RWA,Rwanda
+,BLM,Saint Barthelemy
+,KNA,Saint Kitts and Nevis
+,LCA,Saint Lucia
+,MAF,Saint Martin (French part)
+,SPM,Saint Pierre and Miquelon
+,VCT,Saint Vincent and the Grenadines
+WS,WSM,Samoa
+,SMR,San Marino
+,STP,Sao Tome and Principe
+,SAU,Saudi Arabia
+,SEN,Senegal
+RS,SRB,Serbia
+,SYC,Seychelles
+SLE,SLE,Sierra Leone
+SG,SGP,Singapore
+,SVK,Slovakia
+,SVN,Slovenia
+SVN,SVN,Slovenia
+,SLB,Solomon Islands
+,SOM,Somalia
+ZA,ZAF,South Africa
+,SGS,South Georgia and the South Sandwich Islands
+,ESP,Spain
+ESP,ESP,Spain
+LKA,LKA,Sri Lanka
+LK,LKA,Sri Lanka
+SD,SDN,Sudan
+SDN,SDN,Sudan
+,SUR,Suriname
+,SJM,Svalbard and Jan Mayen
+,SWZ,Swaziland
+,SWE,Sweden
+SE,SE,Sweeden
+SZ,CHE,Switzerland
+,SYR,Syrian Arab Republic
+TW,TWN,Taiwan
+,TJK,Tajikistan
+THA,THA,Thailand
+,TLS,Timor-Leste
+,TGO,Togo
+,TKL,Tokelau
+TO,TON,Tonga
+,TTO,Trinidad and Tobago
+,TUN,Tunisia
+,TUR,Turkey
+,TKM,Turkmenistan
+,TCA,Turks and Caicos Islands
+,TUV,Tuvalu
+TUV,TUV,Tuvalu
+,UGA,Uganda
+UKR,UKR,Ukraine
+,ARE,United Arab Emirates
+GB,GBR,United Kingdom
+GBR,GBR,United Kingdom
+UK,GBR,United Kingdom
+,TZA,United Republic of Tanzania
+US,USA,United States
+,UMI,United States Minor Outlying Islands
+UY,URY,Uruguay
+,UZB,Uzbekistan
+,VUT,Vanuatu
+VN,VNM,Viet Nam
+VNM,VNM,Viet Nam
+,VIR,Virgin Islands U.S.
+,WLF,Wallis and Futuna
+,ESH,Western Sahara
+,YEM,Yemen
+ZMB,ZMB,Zambia
+ZW,ZWE,Zimbabwe

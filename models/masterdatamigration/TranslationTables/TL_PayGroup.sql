@@ -7,7 +7,8 @@
                 DELETE {{ this }} WHERE BusUNIT IN ( '{{ var('busunit')}}');
 
                 INSERT INTO {{ this }} (BusUnit, BusUnitName, PayGroup_DM, PayGroup_GoLive, DM_PayDay, DM_PayDate_Increment, DM_PayType )
-                    VALUES ( '{{ var('busunit')}}', 'NWBELF', 'FR', 'XH', 'Tuesday', '2', 'Std')
+                    VALUES ( '{{ var('busunit')}}', 'NWASHB', 'FJ', 'YZ', 'Tuesday', '2', 'Std')
+                    , ( '{{ var('busunit')}}', 'NWASHB', 'FK', 'Y1', 'Tuesday', '2', 'Exec')
                     ;
             " 
 )

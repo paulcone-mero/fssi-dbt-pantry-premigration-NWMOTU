@@ -3,7 +3,8 @@ with test_stg_tl_clockingrecords as (
     select
         *
     from
-        {{ ref('TL_ClockingRecords') }}
+        --{{ ref('TL_ClockingRecords') }} #AB
+        {{ source('masterdatamigration','TL_ClockingRecords')}}
 )
 
 select 

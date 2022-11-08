@@ -4,7 +4,9 @@ with test_stg_absencecodes as (
     select
         *
     from
-        {{ ref('TL_AbsenceCodes')}}
+        -- {{ ref('TL_AbsenceCodes')}}
+        {{ source('masterdatamigration','TL_AbsenceCodes')}}
+        
 )
 
 SELECT

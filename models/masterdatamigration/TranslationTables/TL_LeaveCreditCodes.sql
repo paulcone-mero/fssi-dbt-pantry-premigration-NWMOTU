@@ -27,7 +27,9 @@
                     , ( '24.STHCANTY' , '694')
                     , ( '25.MARLB', '694')
                     , ( '25.CANTERBUR', '694')
+                    , ( '26.CANTERBUR','694')
                     , ( '27.WESTLAND' , '694')
+                    , ( '30.QEII','662')
                     , ( '40.SERV','3050')
                     , ( 'LIEUHOURS', '210');
             " 

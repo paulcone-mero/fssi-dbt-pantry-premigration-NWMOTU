@@ -26,7 +26,8 @@ FROM
 WHERE 
     TerminationDate IS NULL 
     and 
-    gender is null
+    (gender is null 
+    or Gender NOT IN ('Female','Male','Unknown','Undeclared','Others'))
     and
 	not exists ( 
                     select 

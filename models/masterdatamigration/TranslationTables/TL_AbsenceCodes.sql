@@ -8,8 +8,8 @@
 ------------------------------------------------------------------------------ 
 
 INSERT INTO  {{ this }} (PG_AllowanceCode, PG_Description, SF_SubType, SF_Description)
-	VALUES ('ANNL','Annual Leave','3000','Annual Leave')
-		 , ('HP-STOP','Annual Leave Paid in Advance','3000','Annual Leave')
+	VALUES ('ACN.H','Acc Non Work - ESS','3433','ACC Subs Weeks NWR')
+		 , ('ANNL','Annual Leave','3000','Annual Leave')
 		 , ('ANY','Day After NYD','3050','Alternative Days <12 mths')
 		 , ('ANZAC','ANZAC Day','3050','Alternative Days <12 mths')
 		 , ('BIRT','Birthday','3110','Birthday Allowance')
@@ -22,9 +22,11 @@ INSERT INTO  {{ this }} (PG_AllowanceCode, PG_Description, SF_SubType, SF_Descri
 		 , ('GFRID','Good Friday','3050','Alternative Days <12 mths')
 		 , ('HP','Annual Leave Paid','3000','Annual Leave')
 		 , ('HPS','Holiday Paid For Sick','3021','Annual Leave for sick')
+		 , ('HP-STOP','Annual Leave Paid in Advance','3000','Annual Leave')
 		 , ('LAB','Labour Day','3050','Alternative Days <12 mths')
 		 , ('LO','Long Service','3030','Long Service Leave')
 		 , ('LWOP-HRSS','Leave without Pay - ESS	','3502','Leave without Pay')
+		 , ('MRKI','Matariki','3050','Alternative Days <12 mths')
 		 , ('NELS','Nelson Anniversary','3050','Alternative Days <12 mths')
 		 , ('NYD','New Years Day','3050','Alternative Days <12 mths')
 		 , ('OTAG','Otago Anniversary','3050','Alternative Days <12 mths')

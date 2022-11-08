@@ -6,6 +6,13 @@ with test_stg_employee as (
         *
     from
         {{ source('staging','employee')}}
+),
+
+    test_clocking_records as (
+    select
+        *
+    from
+        {{ source('masterdatamigration','TL_ClockingRecords') }}
 )
 
 SELECT 
@@ -15,11 +22,19 @@ SELECT
     , PayType
     , count(*) as CNT 
 from 
-    test_stg_employee
+    test_stg_employee b
 where 
     TerminationDate is null
-	AND 
-    EmployeeCode NOT IN ('000669','000670','000672','000680','000803','000808','000920','000925'
-		, '000930','00806','015801','015804','015806','015807','015817','015888','027110')
+and
+not exists ( 
+             select 
+                PG_EmpID_Clock 
+                 from 
+                    test_clocking_records c 
+                 where 
+                    b.employeecode = c.PG_EmpID_Clock 
+                    and 
+                    BusUnit = '{{ var("busunit")}}'
+                )
 group by 
     EmployeeStatusCode, PayPeriodCode, PayType

@@ -7,12 +7,10 @@
             DELETE {{ this }}  where BusUnit = '{{ var('busunit')}}';
 
             INSERT INTO {{ this }} (BusUnit, BusUnitName, PG_EmploymentStatus, PG_PayPeriodCode, PG_PayType ,SF_EmployeeClass, PG_EmpID_Override)
-                VALUES ( '{{ var('busunit')}}', 'NWBELF', 'CASUAL','WEEK.T2M', 'Waged', 'Casual', '')
-                    , ( '{{ var('busunit')}}', 'NWBELF', 'FULL','WEEK.T2M', 'Salaried', 'Permanent Full Time', '')
-                    , ( '{{ var('busunit')}}', 'NWBELF', 'FULL','WEEK.T2M', 'Waged', 'Permanent Full Time', '')
-                    , ( '{{ var('busunit')}}', 'NWBELF', 'PART','WEEK.T2M', 'Salaried', 'Permanent Part Time', '')
-                    , ( '{{ var('busunit')}}', 'NWBELF', 'PART','WEEK.T2M', 'Waged', 'Permanent Part Time', '')
-                    , ( '{{ var('busunit')}}', 'NWBELF', 'WKRP.PROP','WEEK.T2M', 'Salaried', 'Working Proprietors', '99999') -- Philip Backbutn
+                VALUES  ( '{{ var('busunit')}}', 'NWASHB', 'FULL','WEEK.T2M', 'Salaried', 'Permanent Full Time', '')
+                    , ( '{{ var('busunit')}}', 'NWASHB', 'FULL','WEEK.T2M', 'Waged', 'Permanent Full Time', '')
+                    , ( '{{ var('busunit')}}', 'NWASHB', 'PART','WEEK.T2M', 'Waged', 'Permanent Part Time', '')
+                    , ( '{{ var('busunit')}}', 'NWASHB', 'PROP.FULL','XWK.T2M', 'Salaried', 'Exec Working Proprietors', '')
                     ;
 
             " 

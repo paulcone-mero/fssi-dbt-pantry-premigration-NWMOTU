@@ -27,7 +27,7 @@ FROM
 WHERE 
     TerminationDate IS NULL
 	AND 
-    EmployeeStatusCode NOT IN ('FULL','WORK.PROP','WKRP.PROP','WK.PROP','PROP.FULL','PROPFULL', 'WORK') 
+    EmployeeStatusCode NOT IN ('FULL','WORK.PROP','WKRP.PROP','WK.PROP','PROP.FULL','PROPFULL', 'WORK','FIX.FULL') 
 	AND 
     TotalProfiledHours > 30
     and

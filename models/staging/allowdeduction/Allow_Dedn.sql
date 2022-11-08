@@ -15,7 +15,7 @@
 
                 INSERT INTO {{ this }}
                     (BusUnit , Type , DeductionCode , Description )
-                        select distinct 'NWBELF', 'Permanent Deduction', A.DeductionCode,  C.Description
+                        select distinct '{{ var('busunit')}}', 'Permanent Deduction', A.DeductionCode,  C.Description
                             from {{ source('staging','PermanentDeduction')}} A
                                 INNER JOIN {{ source('staging','employee')}} B ON A.EmployeeCode = B.EmployeeCode 
                                 INNER JOIN  {{ source('staging','Deduction')}} C ON A.DeductionCode = C.DeductionCode
@@ -23,7 +23,7 @@
 
                 INSERT INTO {{ this }}
                 (BusUnit , Type , DeductionCode , Description )
-                    SELECT distinct 'NWBELF', 'Loan', LoanReasonCode, LoanReasonCode FROM {{ source('staging','Loan')}} A
+                    SELECT distinct '{{ var('busunit')}}', 'Loan', LoanReasonCode, LoanReasonCode FROM {{ source('staging','Loan')}} A
                     INNER JOIN {{ source('staging','employee')}} B ON A.EmployeeCode = B.EmployeeCode 
                         WHERE B.TerminationDate IS NULL ;
 
@@ -60,7 +60,8 @@ with stg_permanentallowance as (
 
 select 
     distinct 
-    cast('NWBELF' as varchar(6)) as BusUnit
+   --  cast('NWBELF' as varchar(6)) as BusUnit
+   cast('{{ var('busunit')}}' as varchar(6)) as BusUnit
     , cast('Permanent Allowance' as varchar(24)) as Type
     , cast(A.AllowanceCode as varchar(12)) as DeductionCode
     ,  cast(C.Description as varchar(128)) as Description

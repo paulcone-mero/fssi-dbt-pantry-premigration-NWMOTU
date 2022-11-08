@@ -8,12 +8,10 @@
 
                 INSERT INTO {{ this }} (BusUnit, BusUnitName, LegacyEmpId, FirstNames, LastName, PositionDesc)
                     VALUES  
-                    ('{{ var('busunit')}}', 'NWBELF', '05660' ,'Greg'   , 'Boock', 'Owner'),
-                    ('{{ var('busunit')}}', 'NWBELF', '05661' ,'Sheryl'   , 'Briggs', ''),
-                    ('{{ var('busunit')}}', 'NWBELF', '05087' ,'Joy'   , 'Jolly', ''),
-                    ('{{ var('busunit')}}', 'NWBELF', '05527' ,'Joshua'   , 'Reid', ''),
-                    ('{{ var('busunit')}}', 'NWBELF', '00866' ,'Greg'   , 'Luxon', ''),
-                    ('{{ var('busunit')}}', 'NWBELF', '04438' ,'Ryan'   , 'Harrington', '')
+                    ('{{ var('busunit')}}', 'NWASHB', '99007' ,'Emma'   , 'Rooney', ''),
+                    ('{{ var('busunit')}}', 'NWASHB', '99008' ,'Jeremy'   , 'Rooney', ''),
+                    ('{{ var('busunit')}}', 'NWASHB', '3396' ,'David'   , 'MacKenzie', ''),
+                    ('{{ var('busunit')}}', 'NWASHB', '3057' ,'Annie'   , 'Robertson', '')
 	                ;
             " 
 )

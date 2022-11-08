@@ -24,10 +24,7 @@ FROM
 INNER JOIN 
     stg_JobClass_SF_List_excl_dupl B
 ON 
-    A.PositionDesc = B.JobName_Default      
+    A.PositionDesc = B.JobName_Default
+    and A.SF_JobCode = B.SF_JobCode      
 WHERE 
-    a.MappedToDesc = '' 
-    AND 
-    B.BusUnit = 'FSSI' 
-    AND 
-    B.Paygrade NOT LIKE '%NOPAYGRADE%'
+    B.Status <> 'A'

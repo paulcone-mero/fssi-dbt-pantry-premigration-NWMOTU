@@ -17,3 +17,5 @@ WHERE
     Paygrade NOT LIKE '%NO%' 
     AND 
     Paygrade NOT LIKE '%BA%' 
+    AND 
+    Status = 'A'

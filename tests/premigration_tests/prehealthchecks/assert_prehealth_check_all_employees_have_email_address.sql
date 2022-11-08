@@ -18,7 +18,7 @@ with test_employee as (
 )
 
 SELECT 
-    'Employee does not have email address' as comments
+    'Employee does not have personal / work email address' as comments
     , EmployeeCode
     , Firstnames
     , LastName

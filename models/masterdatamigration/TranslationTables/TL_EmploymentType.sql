@@ -8,10 +8,11 @@
 
             INSERT INTO {{ this }} (BusUnit, BusUnitName, PG_PayPeriodCode, PG_PayType, SF_EmploymentType, PayGroup_DM, PayGroup_GoLive, PayFreq
                 , PG_EmpID_Override)
-                VALUES ( '{{ var('busunit')}}', 'NWBELF', 'WEEK.T2M','Salaried', 'Salaried - Weekly', 'FR', 'XH', 'WK', '')
-                    , ( '{{ var('busunit')}}', 'NWBELF', 'WEEK.T2M','Waged', 'Wages – Weekly', 'FR', 'XH', 'WK', '')
-                    , ( '{{ var('busunit')}}', 'NWBELF', 'WEEK.T2M','Waged', 'Casual', 'FR', 'XH', 'WK', '')
-		;
+                VALUES ( '{{ var('busunit')}}', 'NWASHB', 'WEEK.T2M','Waged', 'Wages – Weekly', 'FJ', 'YZ', 'WK', '')
+                    , ( '{{ var('busunit')}}', 'NWASHB', 'WEEK.T2M','Salaried', 'Salaried - Weekly', 'FJ', 'YZ', 'WK', '')
+                    , ( '{{ var('busunit')}}', 'NWASHB', 'XWK.T2M','Salaried', 'Salaried - Weekly', 'FK', 'Y1', 'WK', '99007')
+		            , ( '{{ var('busunit')}}', 'NWASHB', 'XWK.T2M','Salaried', 'Salaried - Weekly', 'FK', 'Y1', 'WK', '99008')
+            ;
 
             " 
 )

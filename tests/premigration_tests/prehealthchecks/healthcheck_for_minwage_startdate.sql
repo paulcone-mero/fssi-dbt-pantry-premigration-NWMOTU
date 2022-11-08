@@ -1,7 +1,7 @@
 -- Data Cleansing 
 -- Log a JIRA for any anomalies and assign to Payroll
 -- Make sure to exclude any clocking records for your market
--- More than 1 alternate cost centre distribution
+-- Must be an effective start date for a minimum wage
 
 with test_employee as (
     select
@@ -9,12 +9,11 @@ with test_employee as (
     from
         {{ source('staging','employee') }}
 ),
-
-    test_perm_prop_costing as (
-    select 
+    test_employee_rate as (
+    select
         *
-    from {{ source('staging','PermanentProportionalCosting') }}
-
+    from
+        {{ source('staging','employeerate') }}
 ),
 
     test_clocking_records as (
@@ -24,29 +23,21 @@ with test_employee as (
         {{ source('masterdatamigration','TL_ClockingRecords') }}
 )
 
-SELECT 
-    a.*
-FROM  
-    test_perm_prop_costing A
-INNER JOIN 
-    test_employee B 
-ON 
-    A.EmployeeCode = B.EmployeeCode
-WHERE 
-    B.TerminationDate IS NULL
-	AND 
-    A.CostCentreCode <> B.CostCentreCode
-	AND 
-    A.EmployeeCode = '00092'
-    --below query doesn't make sense as we are filtering one employee
-    and
+select 
+    a.EmployeeCode, a.RateAmount, a.RateCode, a.EffectStartDate, a.EffectEndDate
+	FROM test_employee a inner join test_EmployeeRate b on a.EmployeeCode = b.employeecode
+		WHERE
+			(a.RateCode = 1 AND a.Terminationdate is Null
+				AND b.RateAmount = '{{ var("minwage")}}' AND b.EffectStartDate is null AND b.EffectEndDate IS NULL)
+				;
 	not exists ( 
                     select 
                         PG_EmpID_Clock 
                     from 
                         test_clocking_records c 
                     where 
-	                    b.employeecode = c.PG_EmpID_Clock 
+	                    a.employeecode = c.PG_EmpID_Clock 
                         and 
                         BusUnit = '{{ var("busunit")}}'
                 )
+			

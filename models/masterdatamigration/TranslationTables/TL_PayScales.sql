@@ -8,13 +8,12 @@
 
             INSERT INTO {{ this }} 
                 (BusUnit, BusUnitName, EmployeeClass, EmploymentType, PayScaleType, PayScaleArea, PayScaleGroup, PayScaleLevel, PaidEmployee, PG_EmpID_Override)
-                VALUES ( '{{ var('busunit')}}', 'NWBELF', 'Permanent Full Time', 'Waged', 'NZL/34', 'NZL/10', 'NZL/10/34/AWARD1', 'NZL/10/34/AWARD1/00', '', '')
-                    , ( '{{ var('busunit')}}', 'NWBELF', 'Permanent Part Time', 'Waged', 'NZL/34', 'NZL/10', 'NZL/10/34/AWARD1', 'NZL/10/34/AWARD1/00', '', '')
-                    , ( '{{ var('busunit')}}', 'NWBELF', 'Permanent Full Time', 'Salaried', 'NZL/34', 'NZL/10', 'NZL/10/34/Salaried', 'NZL/10/34/Salaried/00', '', '')
-                    , ( '{{ var('busunit')}}', 'NWBELF', 'Permanent Part Time', 'Salaried', 'NZL/34', 'NZL/10', 'NZL/10/34/Salaried', 'NZL/10/34/Salaried/00', '', '')
-            --		 , ( '{{ var('busunit')}}', 'NWBELF', 'Executive Permanent PT', 'Salaried - Weekly', 'NZL/34', 'NZL/10', 'NZL/10/34/Salaried', 'NZL/10/34/Salaried/00', '', '')
-                    , ( '{{ var('busunit')}}', 'NWBELF', 'Casual', 'Waged', 'NZL/98', 'NZL/98', 'NZL/98/98/Casual', 'NZL/98/98/Casual/00','', '')
-                    ;
+                VALUES ( '{{ var('busunit')}}', 'NWASHB', 'Permanent Full Time', 'Salaried - Weekly', 'NZL/28', 'NZL/10', 'NZL/10/28/Salaried', 'NZL/10/28/Salaried/00', '', '')
+                    , ( '{{ var('busunit')}}', 'NWASHB', 'Permanent Full Time', 'Wages – Weekly', 'NZL/28', 'NZL/10', 'NZL/10/28/AWARD1', 'NZL/10/28/AWARD1/00', '', '')
+                    , ( '{{ var('busunit')}}', 'NWASHB', 'Permanent Part Time', 'Wages – Weekly', 'NZL/28', 'NZL/10', 'NZL/10/28/AWARD1', 'NZL/10/28/AWARD1/00', '', '')
+                    , ( '{{ var('busunit')}}', 'NWASHB', 'Exec Working Proprietors', 'Salaried - Weekly', 'NZL/28', 'NZL/10', 'NZL/10/28/Salaried', 'NZL/10/28/Salaried/00', '', '99007')
+                    , ( '{{ var('busunit')}}', 'NWASHB', 'Exec Working Proprietors', 'Salaried - Weekly', 'NZL/28', 'NZL/10', 'NZL/10/28/Salaried', 'NZL/10/28/Salaried/00', '', '99008')
+
             " 
 )
 }}

@@ -63,7 +63,8 @@
                     on WS.WScode = SF.Default_Value --WSdefault 
                         WHERE ( External_Code LIKE 'X%') ;
 
-            -- Update Employee with work schedule code for - Waged Time - Code R, S, T,U, V or W
+            -- Update Employee with work schedule code for - Waged Time - Code A, B, D, G, R, S, T, U, V, W, Y
+            -- If salaried, map to F or P
 
             UPDATE {{ this }} 
             SET SF_ExtCode = SF.External_Code
@@ -72,7 +73,7 @@
             WHERE EmployeeStatusCode NOT IN ('TEMPPART','CASUAL') 
             AND PayType = 'Waged' AND (External_Code LIKE 'R%' OR External_Code LIKE 'S%' OR External_Code LIKE 'T%'  
             OR External_Code LIKE 'V%'  OR External_Code LIKE 'Y%' OR External_Code LIKE 'U%' OR External_Code LIKE 'W%'
-            OR External_Code LIKE 'A%' OR External_Code LIKE 'B%');
+            OR External_Code LIKE 'A%' OR External_Code LIKE 'B%' OR External_Code LIKE 'D%' OR External_Code LIKE 'G%');
 
             -- Update Employee with work schedule code for - Salaried Full Time - Code F or P 
 
@@ -111,4 +112,4 @@ with stg_dm_workschedules as (
 SELECT 
     * 
 FROM 
-    stg_dm_workschedules
+    stg_dm_workschedules 

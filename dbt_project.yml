@@ -2,30 +2,31 @@
 # Name your project! Project names should contain only lowercase characters
 # and underscores. A good package name should reflect your organization's
 # name or the intended use of these models
-name: 'premigration_pantry_project'
+name: 'PrePantry_Migration_Project'
 version: '1.0.0'
 config-version: 2
 
 vars:
     
     DM_PayFreqWeekly: WK
-    PG_DATABASEName: PROD_NWBELF_220725
-    DM_DATABASEName: DM_NWBELF_JUL25
-    DM_MasterDBName: DM_MASTER_PROD
-    DM_Period0_Start: 20220627
-    DM_Period0_End: 20220703
+    PG_DATABASEName: PRE_NWASHB_220927
+    DM_DATABASEName: DM_NWASHB_SEP27_DBT
+    DM_MasterDBName: DM_MASTER_TST_DBT
+    DM_Period0_Start: 20220919
+    DM_Period0_End: 20220925
     DM_Period0_Event_Reason: DMPER0
-    DM_GoLive_Start: 20220704
-    DM_GoLive_End: 20220710
+    DM_GoLive_Start: 20220926
+    DM_GoLive_End: 20221002
     DM_GoLive_Event_Reason: DMGOLIVE
-    DM_PG_StoreID: NWBELF
-    busunit: 9017 
+    DM_PG_StoreID: NWASHB
+    busunit: 8025
+    minwage: 21.2000
     schema_name: pretest
     
         
 
 # This setting configures which "profile" dbt uses for this project.
-profile: 'premigration_pantry_project'
+profile: 'PrePantry_Migration_Project'
 
 # These configurations specify where dbt should look for different types of files.
 # The `model-paths` config, for example, states that models in this project can be
@@ -50,7 +51,7 @@ clean-targets:         # directories to be removed by `dbt clean`
 # as tables. These settings can be overridden in the individual model files
 # using the `{{ config(...) }}` macro.
 models:
-  premigration_pantry_project:
+  PrePantry_Migration_Project:
     +as_columnstore: False
     # Config indicated by + and applies to all files under models/example/
     example:
@@ -69,7 +70,7 @@ models:
       +schema: dw #dbo
 
 seeds:
-  premigration_pantry_project:
+  PrePantry_Migration_Project:
     +database: dbt_test #DM_MASTER_PROD
     +schema: dw #dbo
     TranslationTables:
@@ -82,7 +83,7 @@ seeds:
       +schema: staging #dbo
 
 tests:
-  premigration_pantry_project:
+  PrePantry_Migration_Project:
     +as_columnstore: False
     +store_failures: True
     +database: dbt_test

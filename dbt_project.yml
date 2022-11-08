@@ -1,0 +1,97 @@
+
+# Name your project! Project names should contain only lowercase characters
+# and underscores. A good package name should reflect your organization's
+# name or the intended use of these models
+name: 'PrePantry_Migration_Project'
+version: '1.0.0'
+config-version: 2
+
+vars:
+    
+    DM_PayFreqWeekly: WK
+    PG_DATABASEName: PRE_NWASHB_220927
+    DM_DATABASEName: DM_NWASHB_SEP27_DBT
+    DM_MasterDBName: DM_MASTER_TST_DBT
+    DM_Period0_Start: 20220919
+    DM_Period0_End: 20220925
+    DM_Period0_Event_Reason: DMPER0
+    DM_GoLive_Start: 20220926
+    DM_GoLive_End: 20221002
+    DM_GoLive_Event_Reason: DMGOLIVE
+    DM_PG_StoreID: NWASHB
+    busunit: 8025
+    minwage: 21.2000
+    schema_name: pretest
+    
+        
+
+# This setting configures which "profile" dbt uses for this project.
+profile: 'PrePantry_Migration_Project'
+
+# These configurations specify where dbt should look for different types of files.
+# The `model-paths` config, for example, states that models in this project can be
+# found in the "models/" directory. You probably won't need to change these!
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+target-path: "target"  # directory which will store compiled SQL files
+clean-targets:         # directories to be removed by `dbt clean`
+  - "target"
+  - "dbt_packages"
+
+
+# Configuring models
+# Full documentation: https://docs.getdbt.com/docs/configuring-models
+
+# In this example config, we tell dbt to build all models in the example/ directory
+# as tables. These settings can be overridden in the individual model files
+# using the `{{ config(...) }}` macro.
+models:
+  PrePantry_Migration_Project:
+    +as_columnstore: False
+    # Config indicated by + and applies to all files under models/example/
+    example:
+      +enabled: false
+      +materialized: view
+
+    staging:
+      futuredatedleave:
+      +materialized: table
+      +database: dbt_test #DM_NWBELF_JUL25
+      +schema: staging #dbo
+
+    masterdatamigration:
+      +materialized: table
+      +database: dbt_test #DM_MASTER_PROD
+      +schema: dw #dbo
+
+seeds:
+  PrePantry_Migration_Project:
+    +database: dbt_test #DM_MASTER_PROD
+    +schema: dw #dbo
+    TranslationTables:
+      +column_types:
+        Stat_Holiday_Act: varchar(50)
+        Stat_Holiday_Obs: varchar(50)
+        Regional_Holiday_Obs: varchar(50)
+        Regional_Holiday_Obs_2: varchar(50)
+    MappingTables:
+      +schema: staging #dbo
+
+tests:
+  PrePantry_Migration_Project:
+    +as_columnstore: False
+    +store_failures: True
+    +database: dbt_test
+    +schema: pretest
+    +severity: warn  # all tests
+    +post_hook: "select 'A' as comment into pretest.t_table"
+
+    premigration_tests:
+      prehealthchecks:
+      futuredatedleave:
+      department:

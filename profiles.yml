@@ -1,0 +1,21 @@
+PrePantry_Migration_Project:
+  target: test
+  outputs:
+    test:
+        type: sqlserver
+        driver: 'ODBC Driver 17 for SQL Server' # (The ODBC Driver installed on your system)
+        #driver: 'SQL Server native client 11.0' # (The ODBC Driver installed on your system)
+        server: DVASHBSQLS03
+        port: 1433
+        database: PRE_NWASHB_220927
+        schema: dbo
+        windows_login: True
+        #authentication: ActiveDirectoryInteractive
+        #user: adm_sparveen
+        #password: qaze571DCBGT678ujmkpl294MIJB
+        #user: FOODSTUFF/adm_sparveen
+        #password: qaze571DCBGT678ujmkpl294MIJB
+        #user: FOODSTUFF/SAPCONMV1
+        #password: 03NSrX4uMV15
+        #user: Foodstuff\Svc.sql.dbt
+        #password: ZKxZ46!N&HSrjj4b

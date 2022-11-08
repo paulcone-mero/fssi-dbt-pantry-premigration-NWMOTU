@@ -1,0 +1,66 @@
+version: 2
+
+sources:
+  - name: staging
+    database: PROD_NWBELF_220725
+    schema: dbo
+    tables:
+      - name: position
+      - name: employee
+      - name: WAP
+      - name: EmployeeHistory
+      - name: EmployeeTimebandOverride
+      - name: NextOfKin
+      - name: PermanentProportionalCosting
+      - name: PermanentDeduction
+      - name: EmplLeaveRequest
+      - name: ALTable
+      - name: EmployeeRate
+      - name: Appointment
+      - name: Department
+      - name: CostCentre
+      - name: PermanentAllowance
+      - name: Deduction
+      - name: Loan
+      - name: Allowance
+      
+
+
+  - name: masterdatamigration
+    database: DM_MASTER_PROD
+    schema: dbo
+    tables:
+      - name: TL_Suburb_City
+      - name: TL_CountyCodes
+      - name: TL_ClockingRecords
+      - name: TL_AbsenceCodes
+      - name: TL_Map_Positions
+      - name: BusinessUnit
+      - name: Division
+      - name: Location
+      - name: TL_DivnHead
+      - name: TL_UnpaidEmployees
+      - name: TL_EmployeeClass
+      - name: TL_PayScales
+      - name: TL_EmploymentType
+      - name: TL_PayGroup
+      - name: TL_LeaveQuotaGroups
+      - name: TL_SickLeaveHours
+      - name: TL_Address
+      - name: TL_MinWage
+      - name: TL_Next_Sequence_Numbers
+      - name: TL_MAP_SSO
+      - name: TL_CostCentreCodes
+      - name: Map_PGSAPdept
+      - name: TL_LeaveCreditCodes
+      
+
+
+  - name: finaldatamigration
+    database: DM_NWBELF_JUL25
+    schema: dbo
+    tables:
+      - name: dm_Parameters
+      - name: dm_WorkSchedules
+
+    

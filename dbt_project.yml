@@ -8,7 +8,7 @@ config-version: 2
 
 vars:
     
-    DM_PayFreqWeekly: WK1
+    DM_PayFreqWeekly: WK
     PG_DATABASEName: PRE_NWASHB_220927
     DM_DATABASEName: DM_NWASHB_SEP27_DBT
     DM_MasterDBName: DM_MASTER_TST_DBT

@@ -3,6 +3,12 @@
   config(
     post_hook=
             "
+            -- Remove obsolete works schedules (AB 15/11/2022)
+
+            DELETE {{ this }} 
+            WHERE NAME_EN = 'OBSOLETE'
+            ;
+            
             -- For each employee, extract profiled hours for MARKET (exclude clocking records)
 
             INSERT INTO {{ this }}

@@ -10,8 +10,8 @@ vars:
     
     DM_PayFreqWeekly: WK
     PG_DATABASEName: PRE_NWASHB_220927
-    DM_DATABASEName: DM_NWASHB_SEP27_DBT
-    DM_MasterDBName: DM_MASTER_TST_DBT
+    DM_DATABASEName: dbt_dm_nwashb_sep27
+    DM_MasterDBName: dbt_master_tst
     DM_Period0_Start: 20220919
     DM_Period0_End: 20220925
     DM_Period0_Event_Reason: DMPER0
@@ -61,17 +61,17 @@ models:
     staging:
       futuredatedleave:
       +materialized: table
-      +database: dbt_test #DM_NWBELF_JUL25
+      +database: dbt_dm_nwashb_sep27 #DM_NWBELF_JUL25
       +schema: staging #dbo
 
     masterdatamigration:
       +materialized: table
-      +database: dbt_test #DM_MASTER_PROD
+      +database: dbt_master_tst #DM_MASTER_PROD
       +schema: dw #dbo
 
 seeds:
   PrePantry_Migration_Project:
-    +database: dbt_test #DM_MASTER_PROD
+    +database: dbt_master_tst #DM_MASTER_PROD
     +schema: dw #dbo
     TranslationTables:
       +column_types:
@@ -86,7 +86,7 @@ tests:
   PrePantry_Migration_Project:
     +as_columnstore: False
     +store_failures: True
-    +database: dbt_test
+    +database: dbt_master_tst
     +schema: pretest
     +severity: warn  # all tests
     +post_hook: "select 'A' as comment into pretest.t_table"

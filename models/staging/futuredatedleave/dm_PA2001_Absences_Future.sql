@@ -361,7 +361,7 @@ with stg_employee as (
     select 
         * 
     from 
-        {{ source('finaldatamigration','dm_Parameters') }} 
+        {{ ref('Parameters') }} 
 ),
 
     final as (

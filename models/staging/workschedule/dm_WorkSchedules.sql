@@ -5,20 +5,13 @@
             "
             -- Remove obsolete works schedules (AB 15/11/2022)
 
-            DELETE {{ this }} 
-            WHERE NAME_EN = 'OBSOLETE'
-            ;
+        --    DELETE {{ this }} 
+        --    WHERE NAME_EN = 'OBSOLETE'
+        --    ;
             
             -- For each employee, extract profiled hours for MARKET (exclude clocking records)
 
-            INSERT INTO {{ this }}
-            (BusUnitDesc, PG_EmpID, WScode, HoursMon, HoursTue, HoursWed, HoursThu, HoursFri, HoursSat, HoursSun, TotalProfiledHours, TotNonZeroDays, PayType, EmployeeStatusCode)
-                SELECT 
-                '{{ var('busunit')}}'
-                ,EmployeeCode, CONCAT('R-D',TotalNonZeroDays,'-T',TotalProfiledHours,'-',HoursMonday,'-',HoursTuesday,'-',HoursWednesday,'-',HoursThursday,'-',HoursFriday,'-',HoursSaturday,'-',HoursSunday)
-                , HoursMonday, HoursTuesday, HoursWednesday, HoursThursday, HoursFriday, HoursSaturday, HoursSunday, TotalProfiledHours, TotalNonZeroDays, PayType, EmployeeStatusCode
-                        FROM {{ source('staging','employee') }} WHERE TerminationDate IS NULL and StartDate <  cast('{{ var('DM_GoLive_Start')}}' as date);
-            
+          
             DELETE  {{ this }} 
             FROM {{ this }} A INNER JOIN {{ ref('TL_ClockingRecords')}} B
             ON A.PG_EmpID = B.PG_EmpID_Clock AND B.BusUnit = '{{ var('busunit')}}' ;
@@ -108,14 +101,39 @@
 )
 }}
 
-with stg_dm_workschedules as (
-    select
-        *
-    from
-        {{ source('finaldatamigration','dm_WorkSchedules') }}
-)
-
-SELECT 
-    * 
-FROM 
-    stg_dm_workschedules 
+                SELECT 
+                 '{{ var('busunit')}}' AS BusUnitDesc
+                    ,EmployeeCode AS PG_EmpID
+                    ,  CAST(
+                      'R' + '_' + 'D' +
+                      ISNULL(CAST(TotalNonZeroDays AS VARCHAR(20)),'')
+                       +'-T'
+                        +ISNULL(CAST(TotalProfiledHours AS VARCHAR(20)),'')
+                        +'-'
+                        +ISNULL(CAST(HoursMonday AS VARCHAR(20)),'')
+                        +'-'
+                        +ISNULL(CAST(HoursTuesday AS VARCHAR(20)),'')
+                        +'-'
+                        +ISNULL(CAST(HoursWednesday AS VARCHAR(20)),'')
+                        +'-'
+                        +ISNULL(CAST(HoursThursday AS VARCHAR(20)),'')
+                        +'-'
+                        +ISNULL(CAST( HoursFriday AS VARCHAR(20)),'')
+                        +'-'
+                        +ISNULL(CAST(HoursSaturday AS VARCHAR(20)),'')
+                        +'-'
+                         +ISNULL(CAST(HoursSunday AS VARCHAR(20)),'') AS VARCHAR(500))
+                         AS WScode 
+                     , HoursMonday AS HoursMon
+                     , HoursTuesday AS HoursTue
+                     , HoursWednesday AS HoursWed
+                     , HoursThursday AS HoursThu
+                     , HoursFriday AS HoursFri
+                     , HoursSaturday AS HoursSat
+                     , HoursSunday AS HoursSun
+                     , TotalProfiledHours AS TotalProfiledHours
+                     , TotalNonZeroDays AS TotNonZeroDays
+                     , PayType, EmployeeStatusCode
+                     , CAST('' AS VARCHAR(8)) AS SF_ExtCode 
+                        FROM {{ source('staging','employee') }} WHERE TerminationDate IS NULL and StartDate <  cast('{{ var('DM_GoLive_Start')}}' as date);
+            

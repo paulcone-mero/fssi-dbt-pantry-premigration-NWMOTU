@@ -62,17 +62,17 @@ models:
       futuredatedleave:
       +materialized: table
       +database: dbt_dm_nwashb_sep27 #DM_NWBELF_JUL25
-      +schema: staging #dbo
+      +schema: dbo #dbo
 
     masterdatamigration:
       +materialized: table
       +database: dbt_master_tst #DM_MASTER_PROD
-      +schema: dw #dbo
+      +schema: dbo #dbo
 
 seeds:
   PrePantry_Migration_Project:
     +database: dbt_master_tst #DM_MASTER_PROD
-    +schema: dw #dbo
+    +schema: dbo #dbo
     TranslationTables:
       +column_types:
         Stat_Holiday_Act: varchar(50)
@@ -80,7 +80,7 @@ seeds:
         Regional_Holiday_Obs: varchar(50)
         Regional_Holiday_Obs_2: varchar(50)
     MappingTables:
-      +schema: staging #dbo
+      +schema: dbo #dbo
 
 tests:
   PrePantry_Migration_Project:

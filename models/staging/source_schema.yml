@@ -27,7 +27,7 @@ sources:
 
 
   - name: masterdatamigration
-    database: dbt_master_tst
+    database: DM_MASTER_TST
     schema: dbo
     tables:
       - name: TL_Suburb_City
@@ -53,14 +53,12 @@ sources:
       - name: TL_CostCentreCodes
       - name: Map_PGSAPdept
       - name: TL_LeaveCreditCodes
-      
+      - name: dm_SF_WorkSchedules   
 
+#  - name: finaldatamigration
+#    database: dbt_dm_nwashb_sep27
+#    schema: dbo
+#    tables:
 
-  - name: finaldatamigration
-    database: dbt_dm_nwashb_sep27
-    schema: dbo
-    tables:
-      - name: dm_Parameters
-      - name: dm_WorkSchedules
 
     

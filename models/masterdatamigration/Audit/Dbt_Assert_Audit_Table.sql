@@ -1,7 +1,7 @@
  --incremental
 {{
     config(
-        materialized='incremental', enabled = false
+        materialized='incremental', enabled = true
     )
 }}
  

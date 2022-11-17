@@ -18,11 +18,13 @@ with test_employee as (
 )
 
 SELECT 
-    LSStartDate
+    'Long Service Start Date exists but no Long Service Code' as Observation
+    , LSStartDate
     , LSTableCode
     , EmployeeCode
     , FirstNames
     , LastName
+    , 'PayGlobal Check Required' as ActionReqd
     -- , Concat(FirstNames,' ',LastName)
 FROM 
     test_employee b

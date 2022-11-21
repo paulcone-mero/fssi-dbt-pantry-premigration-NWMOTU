@@ -18,9 +18,9 @@ with test_employee as (
 )
 
 SELECT 
-    DISTINCT 
-    'Type of Work Permit must be Resident, Student or Work' as comments
-    , XTYPE 
+     'Type of Work Permit must be Resident, Student or Work' as comments
+     , XTYPE as work_permit_type
+    , employeecode
 FROM 
     test_employee b
 WHERE 

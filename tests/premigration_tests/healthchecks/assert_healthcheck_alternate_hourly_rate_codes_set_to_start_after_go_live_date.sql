@@ -1,6 +1,6 @@
 --Alternate hourly rate codes SET to start AFTER Go Live 
 
-with test_stg_employee as (
+with test_stg_employee as ( 
     select
         *
     from
@@ -21,8 +21,7 @@ with test_stg_employee as (
 
 
 SELECT 
-    GETDATE() as currentdate
-    , A.EmployeeCode
+    A.EmployeeCode
     --, ''
     , Concat('Alternate rates SET to start AFTER go live date. Start date = ', CONVERT(VARCHAR,EffectStartDate,103)) as comment1
 	, 'Rates not migrated - will need to be entered manually into SF' as comment2

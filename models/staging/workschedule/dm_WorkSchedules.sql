@@ -3,12 +3,7 @@
   config(
     post_hook=
             "
-            -- Remove obsolete works schedules (AB 15/11/2022)
-
-        --    DELETE {{ this }} 
-        --    WHERE NAME_EN = 'OBSOLETE'
-        --    ;
-            
+           
             -- For each employee, extract profiled hours for MARKET (exclude clocking records)
 
           
@@ -25,9 +20,9 @@
 
             UPDATE {{ this }} SET  EmployeeStatusCode = 'FULL' WHERE EmployeeStatusCode like '%PART%' and  TotalProfiledHours >= 30 ;
 
-            -- Strip out the 'R-' FROM code if salaried
+            -- Strip out the 'R-' FROM code if salaried (or R_ as per JIRA #8229)
 
-            UPDATE {{ this }} set WScode = REPLACE(WSCode,'R-','') WHERE PayType = 'Salaried';
+            UPDATE {{ this }} set WScode = REPLACE(WSCode,'R_','') WHERE PayType = 'Salaried';
 
             -- Remove trailing zeroes FROM the code
 
@@ -52,7 +47,7 @@
 
             -- /**If zero profiled hours, WScode s/be D0-T0-0-0-0-0-0-0-0 (no prefix of R-)**/
 
-            UPDATE {{ this }} SET WScode = 'D0-T0-0-0-0-0-0-0-0' WHERE WScode = 'R-D0-T0-0-0-0-0-0-0-0';
+            UPDATE {{ this }} SET WScode = 'D0-T0-0-0-0-0-0-0-0' WHERE WScode = 'R_D0-T0-0-0-0-0-0-0-0';
 
             -- Match to a rotating roster work schedule create Jira to get Rotating Work Schedules Created.
 

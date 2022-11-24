@@ -27,7 +27,7 @@ sources:
 
 
   - name: masterdatamigration
-    database: DM_MASTER_TST
+    database: dbt_master_tst
     schema: dbo
     tables:
       - name: TL_Suburb_City

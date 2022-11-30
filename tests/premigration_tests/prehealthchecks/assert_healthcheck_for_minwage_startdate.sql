@@ -13,7 +13,7 @@ with test_employee as (
     select
         *
     from
-        {{ source('staging','employeerate') }}
+        {{ source('staging','EmployeeRate') }}
 ),
 
     test_clocking_records as (

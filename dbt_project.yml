@@ -73,6 +73,8 @@ seeds:
   PrePantry_Migration_Project:
     +database: dbt_master_tst #DM_MASTER_PROD
     +schema: dbo #dbo
+    +column_types:
+      SAPDeptCode: varchar(3)
     TranslationTables:
       +column_types:
         Stat_Holiday_Act: varchar(50)

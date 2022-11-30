@@ -1,0 +1,30 @@
+PGDeptCode,PGDeptDesc,SAPDeptCode,SAPDeptDesc
+300,Henrys BWS,099,Henrys BWS
+480,Proprietors,031,Working Proprietors
+487,Store Management,030,Administration
+488,Checkout,025,Checkout
+489,Lotto,019,Lotto
+490,Administration,030,Administration
+491,Grocery,001,Grocery
+491.100,Night Fill,026,Fill
+491.200,Morning Fill,026,Fill
+491.300,Trolleys,025,Grocery
+491.600,Storeroom,001,Grocery
+492,Butchery,003,Butchery
+493,Produce,005,Produce
+494,Dairy,004,Dairy
+495,Hardware,006,General Merchandise
+496,Frozen Foods,009,Frozen
+497,Florist,014,Flowers & Plants
+497.100,Florist,014,Florist
+498,Delicatessen,007,Service Delicatessen
+499,Bulk Foods,012,Bulk
+500,Bakery,008,Bakery
+501,Wine,013,Wine
+502,Seafood,002,Seafood
+507,Cleaning & Maintenance,030,Administration
+508,Cafe,017,Cafe
+511,Beer,024,Beer
+514,Tasting and Sampling,030,Administration
+529,Click and Collect,529,Checkout Click and Collect
+630,Checkout Delivery,630,Checkout Delivery

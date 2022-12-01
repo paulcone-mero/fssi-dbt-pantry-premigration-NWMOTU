@@ -52,31 +52,31 @@
             -- Match to a rotating roster work schedule create Jira to get Rotating Work Schedules Created.
 
             UPDATE {{ this }} 
-            SET SF_ExtCode = SF.External_Code 
+            SET SF_ExtCode = SF.WSExtCode 
                 FROM {{ this }} WS INNER JOIN {{ ref('dm_SF_WorkSchedules') }} SF
-                    on WS.WScode = SF.Default_Value --WSdefault 
-                        WHERE ( External_Code LIKE 'X%') ;
+                    on WS.WScode = WSdefault 
+                        WHERE ( WSExtCode LIKE 'X%') ;
 
             -- Update Employee with work schedule code for - Waged Time - Code A, B, D, G, R, S, T, U, V, W, Y
             -- If salaried, map to F or P
 
             UPDATE {{ this }} 
-            SET SF_ExtCode = SF.External_Code
+            SET SF_ExtCode = SF.WSExtCode
                     FROM {{ this }} WS INNER JOIN {{ ref('dm_SF_WorkSchedules') }} SF
-                    on WS.WScode = SF.Default_Value --WSdefault 
+                    on WS.WScode = SF.WSdefault 
             WHERE EmployeeStatusCode NOT IN ('TEMPPART','CASUAL') 
-            AND PayType = 'Waged' AND (External_Code LIKE 'R%' OR External_Code LIKE 'S%' OR External_Code LIKE 'T%'  
-            OR External_Code LIKE 'V%'  OR External_Code LIKE 'Y%' OR External_Code LIKE 'U%' OR External_Code LIKE 'W%'
-            OR External_Code LIKE 'A%' OR External_Code LIKE 'B%' OR External_Code LIKE 'D%' OR External_Code LIKE 'G%');
+            AND PayType = 'Waged' AND (WSExtCode LIKE 'R%' OR WSExtCode LIKE 'S%' OR WSExtCode LIKE 'T%'  
+            OR WSExtCode LIKE 'V%'  OR WSExtCode LIKE 'Y%' OR WSExtCode LIKE 'U%' OR WSExtCode LIKE 'W%'
+            OR WSExtCode LIKE 'A%' OR WSExtCode LIKE 'B%' OR WSExtCode LIKE 'D%' OR WSExtCode LIKE 'G%');
 
             -- Update Employee with work schedule code for - Salaried Full Time - Code F or P 
 
             UPDATE {{ this }} 
-                SET SF_ExtCode = SF.External_Code
+                SET SF_ExtCode = SF.WSExtCode
                         FROM {{ this }} WS INNER JOIN {{ ref('dm_SF_WorkSchedules') }} SF
-                        on WS.WScode = SF.Default_Value --WSdefault 
+                        on WS.WScode = SF.WSdefault 
                 WHERE EmployeeStatusCode NOT IN ('TEMPPART','CASUAL') 
-                AND PayType = 'Salaried' AND (External_Code LIKE 'F%' OR External_Code LIKE 'P%')	;
+                AND PayType = 'Salaried' AND (WSExtCode LIKE 'F%' OR WSExtCode LIKE 'P%')	;
 
             -- Casual / Temporary Part Time
 

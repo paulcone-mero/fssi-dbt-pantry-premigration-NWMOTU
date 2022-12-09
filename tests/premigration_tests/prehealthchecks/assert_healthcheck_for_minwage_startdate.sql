@@ -29,8 +29,7 @@ select
 		WHERE
 			(a.RateCode = 1 AND a.Terminationdate is Null
 				AND b.RateAmount = '{{ var("minwage")}}' AND b.EffectStartDate is null AND b.EffectEndDate IS NULL)
-				;
-	not exists ( 
+		and not exists ( 
                     select 
                         PG_EmpID_Clock 
                     from 

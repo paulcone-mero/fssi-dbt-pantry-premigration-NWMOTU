@@ -24,8 +24,8 @@ with test_employee as (
 )
 
 select 
-    a.EmployeeCode, a.RateAmount, a.RateCode, a.EffectStartDate, a.EffectEndDate
-	FROM test_employee a inner join test_EmployeeRate b on a.EmployeeCode = b.employeecode
+    a.EmployeeCode, a.RateAmount, a.RateCode, b.EffectStartDate, b.EffectEndDate
+	FROM test_employee a inner join test_employee_rate b on a.EmployeeCode = b.employeecode
 		WHERE
 			(a.RateCode = 1 AND a.Terminationdate is Null
 				AND b.RateAmount = '{{ var("minwage")}}' AND b.EffectStartDate is null AND b.EffectEndDate IS NULL)

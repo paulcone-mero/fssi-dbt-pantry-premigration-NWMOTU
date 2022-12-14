@@ -20,7 +20,7 @@
 
             UPDATE {{ this }} SET  EmployeeStatusCode = 'FULL' WHERE EmployeeStatusCode like '%PART%' and  TotalProfiledHours >= 30 ;
 
-            -- Strip out the 'R-' FROM code if salaried (or R_ as per JIRA #8229)
+            -- Strip out the 'R-' FROM code if salaried (or      as per JIRA #8229)
 
             UPDATE {{ this }} set WScode = REPLACE(WSCode,'R_','') WHERE PayType = 'Salaried';
 
@@ -67,7 +67,8 @@
             WHERE EmployeeStatusCode NOT IN ('TEMPPART','CASUAL') 
             AND PayType = 'Waged' AND (WSExtCode LIKE 'R%' OR WSExtCode LIKE 'S%' OR WSExtCode LIKE 'T%'  
             OR WSExtCode LIKE 'V%'  OR WSExtCode LIKE 'Y%' OR WSExtCode LIKE 'U%' OR WSExtCode LIKE 'W%'
-            OR WSExtCode LIKE 'A%' OR WSExtCode LIKE 'B%' OR WSExtCode LIKE 'D%' OR WSExtCode LIKE 'G%');
+            OR WSExtCode LIKE 'A%' OR WSExtCode LIKE 'B%' OR WSExtCode LIKE 'D%' OR WSExtCode LIKE 'E%'
+            OR WSExtCode LIKE 'G%');
 
             -- Update Employee with work schedule code for - Salaried Full Time - Code F or P 
 

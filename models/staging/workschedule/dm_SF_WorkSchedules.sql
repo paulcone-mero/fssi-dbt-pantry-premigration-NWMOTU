@@ -4,6 +4,9 @@
             "
             DELETE {{ this }}
             WHERE NAME_EN = 'OBSOLETE'  ;
+            
+            UPDATE {{ this }}
+                SET WSdefault = replace(WSdefault,'R-','R_')
             " 
 )
 }}

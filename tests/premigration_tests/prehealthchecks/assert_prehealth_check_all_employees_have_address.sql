@@ -19,12 +19,10 @@ with test_employee as (
 
 select 
     PayPeriodCode
-    , GETDATE() as currentdate
     , EmployeeCode
     --, '' 
     , 'Employee does not have an address record' as comments1
     , 'Address will be set to the business address' as comments2
-    , '0000-Health Checks_Markets_PreMigration' as scriptname
 from 
     test_employee b
 where 

@@ -35,6 +35,7 @@ SELECT DISTINCT
     'Loan not in standard dedn list' as comments
     , A.EmployeeCode
     , B.DeductionCode AS 'Loan / Dedn Code' 
+    , 'This information will not be migrated' as ActionTaken
 FROM 
    test_employee a
 INNER JOIN 
@@ -42,6 +43,8 @@ INNER JOIN
 ON 
     a.EmployeeCode = b.EmployeeCode
 WHERE 
+    a.TerminationDate IS NULL
+AND
     b.DeductionCode IS NOT NULL 
 AND 
     b.DeductionCode <> '730' -- uniform

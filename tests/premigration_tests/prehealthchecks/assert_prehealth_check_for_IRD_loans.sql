@@ -22,8 +22,8 @@ with test_stg_employee as (
 
 select 
     A.EmployeeCode
-    , CONCAT('Employee has IRD Loan. Loan Reason Code = ', B.LoanReasonCode, 'Deduction Code = '
-        ,B.DeductionCode, ' Repayment Amount = $', B.RepayAmount, '. Balance = $', B.Balance)
+    , CONCAT('Employee has IRD Loan. Loan Reason Code = ', B.LoanReasonCode, '. Deduction Code = '
+        ,B.DeductionCode, '. Repayment Amount = $', B.RepayAmount, '. Balance = $', B.Balance)
         as 'Issue'
     , 'Need investigation. IRD Loans are not migrated' as 'Action Reqd'
 from 

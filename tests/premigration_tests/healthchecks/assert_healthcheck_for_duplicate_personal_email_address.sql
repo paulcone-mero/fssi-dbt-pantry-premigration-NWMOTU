@@ -17,7 +17,8 @@ with test_stg_employee as (
 )
 
 SELECT 
-    'DUPLICATE EMAIL ADDRESS -  INVESTIGATE' as comments
+    'Personal Email addresses must be unique' as comments
+    ,'Review data in PayGlobal' as ActionReqd
     , email
     , count(*) as CNT 
 FROM 

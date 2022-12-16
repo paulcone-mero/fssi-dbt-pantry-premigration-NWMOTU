@@ -26,6 +26,7 @@ SELECT
     'Employee has more than one active appointment' as 'Issue'
     , a.employeecode
     , count(*) as 'Appt Count'
+    , 'Correct in PayGlobal' as ActionReqd
 FROM 
     test_employee a
 INNER JOIN 

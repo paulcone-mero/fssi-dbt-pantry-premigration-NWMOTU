@@ -8,12 +8,10 @@ with test_stg_appointment as (
 )
 
 SELECT 
-    GETDATE() as currentdate
-    , EmployeeCode
+    EmployeeCode
     --, ''
-    , CONCAT ('WAP Code: ', WAPCode, ' has a start date >= Go Live date') as comment1
-    , CONCAT('Check results in extract of posn data - Commencement date = ',CONVERT(VARCHAR, CommencementDate,112)) as comment2
-    , '0000-Health Checks_Markets_Migration' as script_name
+    , CONCAT ('WAP Code: ', WAPCode, ' has a start date >= Go Live date') as comments
+    , CONCAT('Check results in extract of posn data - Commencement date = ',CONVERT(VARCHAR, CommencementDate,112)) as ActionReqd
 FROM 
     test_stg_appointment
 WHERE 

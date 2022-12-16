@@ -21,13 +21,10 @@ with test_stg_employee as (
 
 
 SELECT 
-    GETDATE() as currentdate
-    , EmployeeCode
+    EmployeeCode
     --, ''
-    , CONCAT('Profiled Hours: ', TotalProfiledHours, ' Employee Status Code: ', EmployeeStatusCode ,' - Total profiled hours is zero but employee is not casual') as comment1
-    , 'Please advise what hours should be' as comment2
-	, '0000-Health Checks_Markets_Migration' as script_name
-    ,'JIRA' as JIRA
+    , CONCAT('Profiled Hours: ', TotalProfiledHours, ' Employee Status Code: ', EmployeeStatusCode ,' - Total profiled hours is zero but employee is not casual') as comments
+    , 'Correct in PayGlobal' as ActionReqd
 FROM 
     test_stg_employee A 
 WHERE 

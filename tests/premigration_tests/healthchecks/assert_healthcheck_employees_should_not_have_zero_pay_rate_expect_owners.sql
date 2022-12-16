@@ -21,13 +21,9 @@ with test_stg_employee as (
 
 
 SELECT 
-    GETDATE() as currentdate
-    , EmployeeCode
+    EmployeeCode
     --, ''
-    , CONCAT ('Employee has zero pay rate. Start Date = ', startdate, '. Status Code = ', EmployeeStatusCode, '. Rate Amt = ', rateamount) as comment1
-	, 'FYI' as comment2
-    , '0000-Health Checks_Markets_Migration' as script_name
-    , 'JIRA' as JIRA
+    , CONCAT ('FYI - Employee has zero pay rate. Start Date = ', startdate, '. Status Code = ', EmployeeStatusCode, '. Rate Amt = ', rateamount) as comments
 FROM 
     test_stg_employee A 
 WHERE 

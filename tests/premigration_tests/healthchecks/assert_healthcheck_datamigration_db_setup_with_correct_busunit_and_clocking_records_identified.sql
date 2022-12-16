@@ -12,8 +12,8 @@ SELECT
     GETDATE() as currentdate
     , PG_EmpID_Clock
     --, ''
-    , 'Used as a clocking record in PG.     ' + PG_EmpID_Clock + ' - ' + FirstName + ' ' + LastName as comment1
-    ,'Will not be migrated into SF' as comment2
+    , 'Used as a clocking record in PG.     ' + PG_EmpID_Clock + ' - ' + FirstName + ' ' + LastName as comment1s
+    ,'Will not be migrated into SF' as ActionTaken
 	, '0000-Health Checks_Markets_Migration'  as script_name
 FROM 
     test_stg_tl_clockingrecords 

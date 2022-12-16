@@ -28,7 +28,7 @@ SELECT
     'Employee with more than 1 alternate cost distribution' as comments
     , A.EmployeeCode
     , COUNT(*) as CNT
-    ,'Post Migration Task - JIRA' AS 'Action Red'
+    ,'Add to SF as post migration task' AS 'Action Red'
 FROM  
     test_perm_prop_costing A
 INNER JOIN 

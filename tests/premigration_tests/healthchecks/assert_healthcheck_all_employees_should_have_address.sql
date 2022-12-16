@@ -12,13 +12,10 @@ with test_stg_employee as (
 )
 
 SELECT 
-    GETDATE() as currentdate
-    , EmployeeCode
+    EmployeeCode
     --, ''
-    , 'Employee has no address' as comment1
-    ,'Address will default to the business address' as comment2
-    , '0000-Health Checks_Markets_Migration' as script_name
-    , 'JIRA' as JIRA
+    , 'Employee has no address' as comments
+    ,'Address will default to the business address' as ActionTaken
 FROM 
     test_stg_employee A
 WHERE 

@@ -20,12 +20,9 @@ with test_stg_employee as (
 )
 
 SELECT 
-    GETDATE() as currentdate
-    , EmployeeCode
+    EmployeeCode
     --, ''
-    , 'AL Accrued is zero' as comment1
-    , 'FYI' as comment2
-    , '0000-Health Checks_Markets_Migration' as script_name
+    , 'FYI - AL Accrued is zero' as comments
 FROM 
     test_stg_employee A
 WHERE 

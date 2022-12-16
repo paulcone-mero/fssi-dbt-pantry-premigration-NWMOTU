@@ -14,12 +14,10 @@ with test_stg_employee as (
 )
 
 SELECT 
-    GETDATE() as currentdate
-    , employeecode
+    employeecode
     --, ''
-    , 'Email address must be unique - this employee has work email address of viv.gifkins@paknsave-si.co.nz' as comment1
-	, 'Work email address will not be migrated' as comment2
-    ,'0000-Health Checks_Markets_Migration' as script_name
+    , 'Email address must be unique - this employee has work email address of viv.gifkins@paknsave-si.co.nz' as comments
+	, 'Work email address will not be migrated' as ActionTaken
     , Firstnames
     , LastName
  FROM 

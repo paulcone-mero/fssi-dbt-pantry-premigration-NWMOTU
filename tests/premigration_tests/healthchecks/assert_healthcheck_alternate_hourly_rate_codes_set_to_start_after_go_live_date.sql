@@ -23,10 +23,8 @@ with test_stg_employee as (
 SELECT 
     A.EmployeeCode
     --, ''
-    , Concat('Alternate rates SET to start AFTER go live date. Start date = ', CONVERT(VARCHAR,EffectStartDate,103)) as comment1
-	, 'Rates not migrated - will need to be entered manually into SF' as comment2
-    , '0000-Health Checks_Markets_Migration' as script_name
-    , 'JIRA' as JIRA
+    , Concat('Alternate rates SET to start AFTER go live date. Start date = ', CONVERT(VARCHAR,EffectStartDate,103)) as comments
+	, 'Rates not migrated - will need to be entered manually into SF post migration' as ActionReqd
 FROM 
     test_stg_tl_employeerate A 
 INNER JOIN 

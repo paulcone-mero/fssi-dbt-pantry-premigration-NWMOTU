@@ -8,12 +8,9 @@ with test_stg_tl_unpaidemployees as (
 )
 
 SELECT  
-    GETDATE() as currentdate
-    , PG_EmpID
+    PG_EmpID
     --, ''
-    ,'This employee is NOT paid: ' + PG_EmpID + ' - ' + FirstName + ' ' + LastName as comment1
-    ,'FYI only' as comment2
-    ,' 0000-Health Checks_Markets_Migration' as script_name
+    ,'FYI - This employee is NOT paid: ' + PG_EmpID + ' - ' + FirstName + ' ' + LastName as comments
 FROM 
     test_stg_tl_unpaidemployees
 WHERE 

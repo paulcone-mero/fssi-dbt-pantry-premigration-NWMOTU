@@ -9,7 +9,8 @@ with test_stg_advance_leave as (
 )
 
 SELECT 
-    LegacyEmpID as Legacy_Emp_Id
+    'Future dated leave - will need to be entered manually post migration' as comments
+    , LegacyEmpID as Legacy_Emp_Id
     , Quantity_Hours as QuantityHours
     , HoursProfileLeave as Hours_Profile_Leave
     ,* 

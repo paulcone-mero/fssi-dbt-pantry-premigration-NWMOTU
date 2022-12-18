@@ -19,7 +19,9 @@ with test_employee as (
 )
 
 SELECT 
-    EmployeeCode
+    'Invalid gender code' as comments
+    , 'Valid options are Female, Male, Unknown, Undeclared, Others' as ActionReqd
+    , EmployeeCode
     , Gender 
 FROM 
     test_employee b

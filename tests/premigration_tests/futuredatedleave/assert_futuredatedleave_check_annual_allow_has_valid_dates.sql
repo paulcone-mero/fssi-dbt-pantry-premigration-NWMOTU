@@ -12,7 +12,8 @@ with test_stg_advance_leave as (
 
 
 select 
-	* 
+   	'Future Dated Leave - will need to be entered manually post migration' as comments
+	, * 
 from 
 	test_stg_advance_leave
 	where 

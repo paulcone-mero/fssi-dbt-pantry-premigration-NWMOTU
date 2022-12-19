@@ -7,7 +7,8 @@ with test_stg_dm_workschedules as (
         {{ ref('dm_WorkSchedules') }}
 )
 SELECT 
-    'UNMATCHED WORK SCHEDULES BY EMPLOYEE' as comments
+    'Unmatched work schedules by employee' as comments
+    ,'Create work schedule in SF' as ActionReqd
     , * 
 FROM 
     test_stg_dm_workschedules 

@@ -9,7 +9,10 @@ with test_stg_tl_next_sequence_numbers as (
 
 SELECT 
     'Next available sequence number' as comments
-    , * 
+    , Seq_Type
+    , Next_Avail_Number
+    , BusUnit
+    , BusUnitName
 FROM 
     test_stg_tl_next_sequence_numbers
 WHERE 

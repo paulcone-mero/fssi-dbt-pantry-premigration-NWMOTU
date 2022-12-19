@@ -19,8 +19,8 @@ with test_employee as (
 
 SELECT 
     distinct 
---Update this to the correct market acronym
-	EmployeeStatusCode
+	'Check work schedule exists in SF' as ActionReqd
+    , EmployeeStatusCode
     , PayType
     , HoursMonday
     , HoursTuesday

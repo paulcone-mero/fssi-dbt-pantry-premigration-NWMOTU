@@ -18,8 +18,16 @@ with test_employee as (
 )
 
 SELECT 
-    DISTINCT 
-    XOTHER 
+    -- DISTINCT 
+    'Other Visa Details recorded in PG' as comments
+    , 'Other Visa Details will not be migrated' as ActionTaken
+    , EmployeeCode
+    , XOTHER as OtherVisaDetails
+    , WorkPermitNumber
+    , CONVERT(VARCHAR,WorkPermitIssueDate,103) as WorkPermitIssueDate
+    , CONVERT(VARCHAR, WorkPermitExpiryDate,103) as WorkPermitExpiryDate
+    , ResidencyStatus
+    , XTYPE as WorkPermitType
 FROM 
     test_employee b
 WHERE 

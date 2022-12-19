@@ -7,7 +7,7 @@ with test_stg_employee as (
         {{ source('staging','employee')}}
 )
 
-SELECT  
+SELECt  
     * 
 FROM 
     test_stg_employee

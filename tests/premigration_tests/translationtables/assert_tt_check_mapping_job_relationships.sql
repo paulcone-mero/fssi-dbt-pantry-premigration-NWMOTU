@@ -8,7 +8,7 @@ with test_stg_tl_divnhead as (
 )
 
 SELECT 
-    'Mapping - Division Head' as comments
+    'Mapping - Job Relationships' as comments
     , * 
 FROM 
     test_stg_tl_divnhead 

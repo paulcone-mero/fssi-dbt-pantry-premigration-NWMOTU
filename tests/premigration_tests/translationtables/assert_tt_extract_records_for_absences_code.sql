@@ -11,6 +11,7 @@ with test_stg_absencecodes as (
 
 SELECT
     *
+    , 'Absence Code Mapping: PG to SF' as comments
 FROM
     test_stg_absencecodes
 -- ORDER BY

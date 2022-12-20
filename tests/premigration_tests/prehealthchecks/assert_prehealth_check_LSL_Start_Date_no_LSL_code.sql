@@ -19,8 +19,8 @@ with test_employee as (
 
 SELECT 
     'Long Service Start Date exists but no Long Service Code' as Observation
-    , LSStartDate
-    , LSTableCode
+    , CONVERT(VARCHAR,LSStartDate,103) as LSStartDate
+    , LSTableCode   
     , EmployeeCode
     , FirstNames
     , LastName

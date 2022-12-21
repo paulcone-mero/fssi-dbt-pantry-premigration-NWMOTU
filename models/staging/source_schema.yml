@@ -31,7 +31,7 @@ sources:
     schema: dbo
     tables:
       - name: TL_Suburb_City
-      - name: TL_CountyCodes
+      - name: TL_CountryCodes
       - name: TL_ClockingRecords
       - name: TL_AbsenceCodes
       - name: TL_Map_Positions

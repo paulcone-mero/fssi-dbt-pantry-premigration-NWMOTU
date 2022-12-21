@@ -15,7 +15,6 @@ SELECT
       , ErrorMsg_StartDate
       , ErrorMsg_EndDate
       , LegacyEmpID
-      , PERNR
       , PG_AllowanceCode
       , PG_Quantity
       , CONVERT(VARCHAR,PG_LeaveStartDate,103) as PG_LeaveStartDate
@@ -34,8 +33,6 @@ SELECT
       , HoursProfileLeave
       , MatchOnProfile
       , SF_SubType
-      , PG_StdWeeklyHours
-      , PG_WorkingDaysPerWeek
 FROM  
     test_stg_advance_leave 
 WHERE

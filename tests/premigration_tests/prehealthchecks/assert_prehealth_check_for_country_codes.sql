@@ -15,7 +15,7 @@ with test_employee as (
     test_country_codes as (
     select 
         *
-    from {{ source('masterdatamigration','TL_CountyCodes') }}
+    from {{ source('masterdatamigration','TL_CountryCodes') }}
 
 ),
 

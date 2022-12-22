@@ -44,20 +44,35 @@
 
             --Manual Update
 
-            UPDATE {{ this }} SET SFDeptCode = '90000473' WHERE SAPDeptDesc = 'Administration';
-            UPDATE {{ this }} SET SFDeptCode = '90000474' WHERE SAPDeptDesc = 'Bakery';
-            UPDATE {{ this }} SET SFDeptCode = '90000475' WHERE SAPDeptDesc = 'Beer';
-            UPDATE {{ this }} SET SFDeptCode = '90000476' WHERE SAPDeptDesc = 'Butchery';
-            UPDATE {{ this }} SET SFDeptCode = '90000477' WHERE SAPDeptDesc = 'Checkout';
-            UPDATE {{ this }} SET SFDeptCode = '90000478' WHERE SAPDeptDesc = 'Checkout Click and Collect';
-            UPDATE {{ this }} SET SFDeptCode = '90000479' WHERE SAPDeptDesc = 'Dairy';
-            UPDATE {{ this }} SET SFDeptCode = '90000480' WHERE SAPDeptDesc = 'General Merchandise';
-            UPDATE {{ this }} SET SFDeptCode = '90000481' WHERE SAPDeptDesc = 'Grocery';
-            UPDATE {{ this }} SET SFDeptCode = '90000482' WHERE SAPDeptDesc = 'Lotto';
-            UPDATE {{ this }} SET SFDeptCode = '90000483' WHERE SAPDeptDesc = 'Produce';
-            UPDATE {{ this }} SET SFDeptCode = '90000484' WHERE SAPDeptDesc = 'Service Delicatessen';
-            UPDATE {{ this }} SET SFDeptCode = '90000485' WHERE SAPDeptDesc = 'Wine';
-            UPDATE {{ this }} SET SFDeptCode = '90000486' WHERE SAPDeptDesc = 'Working Proprietors';
+            UPDATE {{ this }}
+            SET SFDeptCode = B.DeptCode
+                FROM {{ this }} A
+                INNER JOIN {{ ref('Department_Src')}} B ON SUBSTRING(A.SAPDeptDesc,1,10) = SUBSTRING(B.DeptName,1,10)
+                WHERE B.BusUnit = '{{ var('busunit')}}'
+                ;
+            
+            UPDATE {{ this }}
+            SET SFDeptCode = B.DeptCode
+                FROM {{ this }} A
+                INNER JOIN {{ ref('Department_Src')}} B ON SUBSTRING(A.SAPDeptDesc,1,4) = SUBSTRING(B.DeptName,1,4)
+                WHERE B.BusUnit = '{{ var('busunit')}}'
+                AND SFDeptCode = ''
+                ;
+
+            -- UPDATE {{ this }} SET SFDeptCode = '90000473' WHERE SAPDeptDesc like '%Administration%';
+            -- UPDATE {{ this }} SET SFDeptCode = '90000474' WHERE SAPDeptDesc = 'Bakery';
+            -- UPDATE {{ this }} SET SFDeptCode = '90000475' WHERE SAPDeptDesc = 'Beer';
+            -- UPDATE {{ this }} SET SFDeptCode = '90000476' WHERE SAPDeptDesc = 'Butchery';
+            -- UPDATE {{ this }} SET SFDeptCode = '90000477' WHERE SAPDeptDesc = 'Checkout';
+            -- UPDATE {{ this }} SET SFDeptCode = '90000478' WHERE SAPDeptDesc = 'Checkout Click and Collect';
+            -- UPDATE {{ this }} SET SFDeptCode = '90000479' WHERE SAPDeptDesc = 'Dairy';
+            -- UPDATE {{ this }} SET SFDeptCode = '90000480' WHERE SAPDeptDesc = 'General Merchandise';
+            -- UPDATE {{ this }} SET SFDeptCode = '90000481' WHERE SAPDeptDesc = 'Grocery';
+            -- UPDATE {{ this }} SET SFDeptCode = '90000482' WHERE SAPDeptDesc = 'Lotto';
+            -- UPDATE {{ this }} SET SFDeptCode = '90000483' WHERE SAPDeptDesc = 'Produce';
+            -- UPDATE {{ this }} SET SFDeptCode = '90000484' WHERE SAPDeptDesc = 'Service Delicatessen';
+            -- UPDATE {{ this }} SET SFDeptCode = '90000485' WHERE SAPDeptDesc = 'Wine';
+            -- UPDATE {{ this }} SET SFDeptCode = '90000486' WHERE SAPDeptDesc = 'Working Proprietors';
             UPDATE {{ this }} SET PGCostCentreCode = '' WHERE PGCostCentreCode IS NULL;
 
             -- Changed the update to parameterise the storeno for the update Departments 030 and 031 #5653
@@ -92,7 +107,7 @@ SELECT
     , D.CostCentreCode as PGCostCentreCode
     ,cast('' as varchar(12)) as SAPDeptCode
     ,cast('' as varchar(7)) as Store_Dept
-    ,cast('' as varchar(32)) as SAPCostCentreCode
+    ,cast('' as varchar(16)) as SAPCostCentreCode
     ,cast('' as varchar(30)) as SAPDeptDesc
     ,cast('' as varchar(8)) as SFDeptCode
 FROM 

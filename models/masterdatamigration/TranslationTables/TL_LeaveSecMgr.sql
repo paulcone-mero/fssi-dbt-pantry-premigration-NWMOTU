@@ -1,4 +1,4 @@
---Division
+-- Leave Second Manager
 
 {{
   config(
@@ -6,18 +6,37 @@
             "
             DELETE {{ this }} where BusUnit = '{{ var('busunit')}}';
 
-            INSERT INTO {{ this }} (BusUnit, BusUnitName, SF_DeptName, 
-            Leave_SecMgr_PG_EmpID, Leave_SecMgr_FirstName, Leave_SecMgr_LastName)
-            VALUES 
-                ('{{ var('busunit')}}',' NWASHB','Bakery','2705','Kirsty','Ridden') ,
-                ('{{ var('busunit')}}', 'NWASHB','Butchery','2513','Michael','Richards') ,
-	            ('{{ var('busunit')}}', 'NWASHB','Checkout','3149','Karen','Roberts') ,
-	            ('{{ var('busunit')}}', 'NWASHB','Checkout Click and Collect','3355','Michelle','Murray') ,
-	            ('{{ var('busunit')}}', 'NWASHB','Flowers & Plants','1619','Kevin','Greenaway') ,
-	            ('{{ var('busunit')}}', 'NWASHB','Grocery','2542','Campbell','Bedward-Chapman') ,
-	            ('{{ var('busunit')}}', 'NWASHB','Produce','1619','Kevin','Greenaway'),
-	            ('{{ var('busunit')}}', 'NWASHB','Service Delicatessen','3126','Raven','Middleton')
-                 ;
+            INSERT INTO {{ this }} (BusUnit, BusUnitName, SF_DeptName, Leave_SecMgr_PG_EmpID, Leave_SecMgr_FirstName, Leave_SecMgr_LastName)
+                SELECT * FROM TL_LeaveSecMgr_Src
+                ;
+
+            UPDATE {{ this }} 
+                SET SF_DeptCode = '', SF_DeptName = '', Leave_SecMgr_SF_UserID = ''
+                ;
+
+            UPDATE {{ this }} 
+            	SET SF_DeptCode = B.SF_DeptCode
+		            FROM {{ this }} A INNER JOIN {{ ref('ex_Department')}} B
+		            ON A.SF_DeptName = B.SF_DeptName
+                ;
+
+
+            UPDATE {{ this }} 
+	            SET PG_DeptCode = B.DepartmentCode
+		        FROM {{ this }}  A 
+		        INNER JOIN {{ source('staging','employee')}} B ON A.Leave_SecMgr_PG_EmpID = B.EmployeeCode
+		        ;
+
+            UPDATE {{ this }} 
+            	SET PG_DeptName = B.Description
+		        FROM {{ this }} A 
+		        INNER JOIN {{ source('staging','Department')}} B ON A.PG_DeptCode = B.DepartmentCode
+                ;
+
+           	UPDATE {{ this }} 
+        		SET PG_DeptName = 'Service Delicatessen' WHERE PG_DeptName = 'Delicatessen'
+                ;
+
 
             " 
 )

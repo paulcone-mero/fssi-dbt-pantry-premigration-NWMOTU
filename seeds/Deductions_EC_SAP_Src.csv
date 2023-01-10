@@ -8,6 +8,7 @@ Master,250,KiwiSaver - Employee %,0310,Superannuation,ECP,/346,,,,
 Master,300,Alternative Bank Account,0009,EC Payment details (other bank),EC,,,,,
 Master,400,Uniform Payment,0014,Recurring Deduction,EC,6212,,6B22,,
 Master,401,Uniform Payment  (RB),0014,Recurring Deduction,EC,6212,,6B22,,
+Master,410,Shoe Payment,0014,Recurring Deduction,EC,6212,,6B22,,
 Master,500,WINZ deduction,0011,External Deduction,ECP,6102,,6B02,WINZ,
 Master,501,WINZ deduction  (RB),0011,External Deduction,ECP,6102,,6B02,WINZ,
 Master,510,Court Deduction (Fixed Amount),0011,External Deduction,ECP,6103,Court Deduction,6B03,COURTS,6104/6B04

@@ -27,7 +27,7 @@ FROM
 WHERE 
     TerminationDate IS NULL
 	AND 
-    EmployeeStatusCode NOT IN ('PART','CASUAL') 
+    EmployeeStatusCode NOT IN ('PART','CASUAL','PROPPART') 
     AND 
     TotalProfiledHours < 30
     and

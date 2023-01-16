@@ -55,11 +55,13 @@ sources:
       - name: TL_LeaveCreditCodes
       - name: TL_LeaveSecMgr
       - name: dm_SF_WorkSchedules   
-      
-#  - name: finaldatamigration
-#    database: dbt_dm_nwashb_sep27
-#    schema: dbo
-#    tables:
 
+  - name: finaldatamigration
+    database: dbt_dm_nwashb_sep27
+    schema: dbo
+    tables:
+      - name: PGSAPdept
+   
+ 
 
     

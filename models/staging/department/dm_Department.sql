@@ -21,7 +21,7 @@
             SET Store_Dept = concat('{{ var('busunit')}}',A.SAPDeptCode)  
                 , SAPDeptCode = A.SAPDeptCode
                 , SAPDeptDesc = A.SAPDeptDesc
-                FROM {{ this }} INNER JOIN {{ source('masterdatamigration','PGSAPdept')}} A
+                FROM {{ this }} INNER JOIN {{ source('finaldatamigration','PGSAPdept')}} A
                 ON {{ this }}.PGDeptCode = A.PGDeptCode
                 WHERE Store_Dept = '';
             

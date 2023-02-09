@@ -7,8 +7,8 @@
                 DELETE {{ this }} WHERE BusUnit = '{{ var('busunit')}}';
 
                 INSERT INTO  {{ this }} (BusUnit, BusUnitName, Seq_Type, Next_Avail_Number)
-                    VALUES ('{{ var('busunit')}}','NWASHB','Position','70004724')
-                        , ('{{ var('busunit')}}','NWASHB','Employee','00104546')
+                    VALUES ('{{ var('busunit')}}','NNWHOKI','Position','70005141')
+                        , ('{{ var('busunit')}}','NWHOKI','Employee','00104963')
                         ;
             " 
 )

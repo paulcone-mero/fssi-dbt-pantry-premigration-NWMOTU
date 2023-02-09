@@ -6,12 +6,14 @@ City,Ashburton
 City,Ashley
 City,Balcairn
 City,Blenheim
+City,Carters Beach
 City,Charleston
 City,Christchurch
 City,Clarkville
 City,Cust
 City,Dobson
 City,Eyrewell
+City,Fairdown
 City,Fernside
 City,Granity
 City,Greymouth
@@ -21,10 +23,10 @@ City,Hector
 City,Hokitika
 City,Hororata
 City,Kaiapoi
+City,Kaiata
 City,Kokatahi
 City,Kumara
 City,Leithfield
-City,Lincoln
 City,Lyttelton
 City,Methven
 City,Ohoka
@@ -37,11 +39,9 @@ City,Prebbleton
 City,Pukekura
 City,Rakaia
 City,Rangiora
-City,Renwick
 City,Riverlands
 City,Rolleston
 City,Ross
-City,Ruatapu
 City,Runanga
 City,Seddon
 City,Sefton
@@ -49,14 +49,13 @@ City,Sheffield
 City,Spring Creek
 City,Tai Tapu
 City,Taupo
-City,Taylorville
-City,Temuka
 City,Waihopai Valley
 City,Waikuku Beach
 City,Waimangaroa
 City,Ward
-City,Westport 
 City,West Melton
+City,Westport
+City,Westport Holiday Park
 City,Woodend
 Suburb,Addington
 Suburb,Aidanfield
@@ -86,14 +85,17 @@ Suburb,Carters Beach
 Suburb,Casebrook
 Suburb,Cashmere
 Suburb,Cass Bay
+Suburb,Cass Bay
 Suburb,Charing Cross
+Suburb,Charleston
 Suburb,Christchurch Central
+Suburb,Clifton
+Suburb,Clifton
 Suburb,Clifton
 Suburb,Cobden
 Suburb,Coldstream
 Suburb,Cracroft
 Suburb,Dallington
-Suburb,Dobson
 Suburb,Dunollie
 Suburb,Edgeware
 Suburb,Elgin
@@ -103,7 +105,9 @@ Suburb,Fairton
 Suburb,Fairton
 Suburb,Fendalton
 Suburb,Ferrymead
-Suburb,Gladstone 
+Suburb,Ferrymead
+Suburb,Ferrymead
+Suburb,Gladstone
 Suburb,Halswell
 Suburb,Hampstead
 Suburb,Harewood
@@ -117,7 +121,7 @@ Suburb,Huntington
 Suburb,Huntsbury
 Suburb,Ilam
 Suburb,Islington
-Suburb,Kaiata
+Suburb,Islington
 Suburb,Kainga
 Suburb,Kaituna
 Suburb,Kaniere
@@ -125,16 +129,18 @@ Suburb,Karoro
 Suburb,Koromiko
 Suburb,Linwood
 Suburb,Loburn
+Suburb,Lyttelton
 Suburb,Mairehau
 Suburb,Marsden
 Suburb,Marshland
 Suburb,Mayfield
 Suburb,Merivale
 Suburb,Mt Pleasant
+Suburb,Mt Pleasant
+Suburb,Mt Pleasant
 Suburb,Netherby
 Suburb,New Brighton
 Suburb,Newlands
-Suburb,Nine Mile
 Suburb,North Bank
 Suburb,North Loburn
 Suburb,North New Brighton
@@ -145,7 +151,6 @@ Suburb,Ouruhia
 Suburb,Papanui
 Suburb,Parklands
 Suburb,Paroa
-Suburb,Paroa Post Centre
 Suburb,Pendarves
 Suburb,Phillipstown
 Suburb,Point Elizabeth
@@ -153,16 +158,20 @@ Suburb,Prestons
 Suburb,Queenspark
 Suburb,Rai Valley
 Suburb,Rapahoe
-Suburb,Rapahoe
-Suburb,Rapahoe
+Suburb,Rarangi
 Suburb,Ravenswood
 Suburb,Redcliffs
+Suburb,Redcliffs
+Suburb,Redcliffs
 Suburb,Redwood
+Suburb,Redwood Town
 Suburb,Redwoodtown
 Suburb,Regents Park
+Suburb,Renwick
 Suburb,Riccarton
 Suburb,Richmond
 Suburb,Richmond Heights
+Suburb,Rimu
 Suburb,Riversdale
 Suburb,Ruatapu
 Suburb,Russley
@@ -177,14 +186,12 @@ Suburb,Spencerville
 Suburb,Spreydon
 Suburb,Springlands
 Suburb,St Albans
-Suburb,St Martins
 Suburb,Stillwater
 Suburb,Strowan
 Suburb,Sumner
 Suburb,Swannanoa
 Suburb,Sydenham
 Suburb,Taylorville
-Suburb,Temuka
 Suburb,Tinwald
 Suburb,Tuamarina
 Suburb,Upper Riccarton
@@ -195,6 +202,8 @@ Suburb,Waipara
 Suburb,Wairau Valley
 Suburb,Waltham
 Suburb,West Eyreton
+Suburb,West Melton
+Suburb,Westmoreland
 Suburb,Westmorland
 Suburb,Westport Holiday Park
 Suburb,Wigram

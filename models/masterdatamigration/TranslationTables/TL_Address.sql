@@ -7,7 +7,7 @@
             DELETE {{ this }} WHERE BusUnit = '{{ var('busunit')}}';
 
             INSERT INTO {{ this }} (BusUnit, BusUnitName,DivisionCode, AddressLine1, AddressLine2, AddressLine3, City, PostCode)
-                VALUES ( '{{ var('busunit')}}', 'NWASHB','50000038','75 Moore Street', '', '', 'Ashburton','7700') 
+                VALUES ( '{{ var('busunit')}}', 'NWHOKI','50000055','116 Revell Street', '', '', 'Hokitika','7810') 
 
             " 
 )

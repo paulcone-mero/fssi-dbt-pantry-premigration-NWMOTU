@@ -7,8 +7,10 @@
             DELETE {{ this }} where BusUnit = '{{ var('busunit')}}';
 
             INSERT INTO {{ this }} (BusUnit, SLTableCode, NumberOfHours)
-            VALUES ( '{{ var('busunit')}}', 'DAYS-01.2021', '20')
-                , ( '{{ var('busunit')}}', 'DAYS-02.2021', '20')
+            VALUES 
+                  ( '{{ var('busunit')}}', 'DAYS-02', '20')
+		        , ( '{{ var('busunit')}}', 'DAYS-01.2021', '20')
+		        , ( '{{ var('busunit')}}', 'DAYS-02.2021', '20')
                 ;
             " 
 )

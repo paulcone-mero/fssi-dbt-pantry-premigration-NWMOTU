@@ -7,8 +7,10 @@
                 DELETE {{ this }}  WHERE BusUnit = '{{ var('busunit')}}';
 
                 INSERT INTO {{ this }} (BusUnit, BusUnitName, ALTableCode, A.ALTableDesc, ABSQTAGRP, PG_EmpID_Override)
-                    VALUES  ( '{{ var('busunit')}}', 'NWASHB',  'PROFILED', 'Weekly Rostered', 'NZ00000030','')
-                            ;
+                    VALUES  
+                              ( '{{ var('busunit')}}', 'NWHOKI',  'CASUAL 08', 'CASUAL 8%', 'NZ00000098','')
+		                    , ( '{{ var('busunit')}}', 'NWHOKI',  'PROFILED', 'Weekly Rostered', 'NZ00000030','')
+                               ;
             " 
 )
 }}

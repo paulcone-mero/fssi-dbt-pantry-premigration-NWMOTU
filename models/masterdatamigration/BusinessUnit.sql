@@ -8,7 +8,7 @@
             
             INSERT {{ this }}
 	        (ColA,ColB ,BusinessUnitCode, BusinessUnitName , BusinessUnitName_US, BusinessUnitName_GB , Status, LegalEntity , ParentBusinessUnit, Region )
-		    VALUES ('','01/01/1900','{{ var('busunit')}}', 'NW Hokitika','NW Hokitika','NW Hokitika','A','COOP', NULL, '9C');
+		    VALUES ('','01/01/1900','{{ var('busunit')}}', 'NW Ashburton','NW Ashburton','NW Ashburton','A','COOP', NULL, '9C');
             UPDATE {{ this }} SET ParentBusinessUnit = '' WHERE ParentBusinessUnit IS NULL ;
             " 
 )

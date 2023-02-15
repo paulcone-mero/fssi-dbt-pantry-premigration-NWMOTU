@@ -9,17 +9,17 @@ config-version: 2
 vars:
     
     DM_PayFreqWeekly: WK
-    PG_DATABASEName: PRE_NWHOKI_230118
-    DM_DATABASEName: dbt_dm_nwhoki_jan18
+    PG_DATABASEName: PRE_NWASHB_220927
+    DM_DATABASEName: dbt_dm_nwashb_sep27
     DM_MasterDBName: dbt_master_tst
-    DM_Period0_Start: 20230109
-    DM_Period0_End: 20230115
+    DM_Period0_Start: 20220919
+    DM_Period0_End: 20220925
     DM_Period0_Event_Reason: DMPER0
-    DM_GoLive_Start: 20230116
-    DM_GoLive_End: 20230122
+    DM_GoLive_Start: 20220926
+    DM_GoLive_End: 20221002
     DM_GoLive_Event_Reason: DMGOLIVE
-    DM_PG_StoreID: NWHOKI
-    busunit: 8084
+    DM_PG_StoreID: NWASHB
+    busunit: 8025
     minwage: 21.2000
     schema_name: pretest
     

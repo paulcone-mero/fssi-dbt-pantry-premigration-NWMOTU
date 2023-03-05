@@ -1,6 +1,6 @@
  {{
   config(
-    post_hook=
+        post_hook=
             "
             DELETE {{ this }}
             WHERE NAME_EN = 'OBSOLETE'  ;
@@ -16,7 +16,8 @@ with stg_SF_WorkSchedules as (
     select 
         *
     from
-        {{ ref('dm_SF_WorkSchedules_Src') }}
+        {{ source('finaldatamigration','dm_SF_WorkSchedules_Src') }}
+       
 )
 
 select * from stg_SF_WorkSchedules

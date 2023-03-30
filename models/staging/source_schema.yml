@@ -51,7 +51,6 @@ sources:
       - name: TL_Next_Sequence_Numbers
       - name: TL_MAP_SSO
       - name: TL_CostCentreCodes
-      - name: PGSAPdept
       - name: TL_LeaveCreditCodes
       - name: TL_LeaveSecMgr
       - name: dm_SF_WorkSchedules

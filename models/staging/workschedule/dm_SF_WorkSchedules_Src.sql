@@ -48,16 +48,16 @@ SELECT
     cast(NULL as varchar(16)) as COL_Y,
     cast(NULL as varchar(16)) as COL_Z,
     cast(NULL as int) as COL_AA,
-    cast(NULL as varchar(16)) as COL_AB,
-    cast(NULL as int) as COL_AC,
-    cast(NULL as int) as COL_AD,
-    cast(NULL as int) as COL_AE,
-    cast(NULL as int) as COL_AF,
-    cast(NULL as int) as COL_AG,
-    cast(NULL as int) as COL_AH,
-    cast(NULL as int) as COL_AI,
-    cast(NULL as varchar(16)) as COL_AJ ,
-    cast(NULL as varchar(16)) as COL_AK
+    cast(NULL as varchar(16)) as COL_AB
+    -- cast(NULL as int) as COL_AC,
+    -- cast(NULL as int) as COL_AD,
+    -- cast(NULL as int) as COL_AE,
+    -- cast(NULL as int) as COL_AF,
+    -- cast(NULL as int) as COL_AG,
+    -- cast(NULL as int) as COL_AH,
+    -- cast(NULL as int) as COL_AI,
+    -- cast(NULL as varchar(16)) as COL_AJ ,
+    -- cast(NULL as varchar(16)) as COL_AK
 )
 
 SELECT *

@@ -1,4 +1,4 @@
--- Work Schedules #8354
+-- Work Schedules #8354 - map work schedules which do not exist in test migration
 
 {{
   config(

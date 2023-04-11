@@ -94,7 +94,7 @@
 
             UPDATE  {{ this }} set BusUnitDesc = '{{ var('busunit')}}';
 
-            -- #8354 update with mapped work schdeules
+            -- #8354 update with mapped work schdeules - used to test migrations only
 
             UPDATE  {{ this }}
                 SET SF_Extcode = B.SF_ExtCode

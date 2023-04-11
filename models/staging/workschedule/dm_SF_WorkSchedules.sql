@@ -4,7 +4,10 @@
             "
             DELETE {{ this }}
             WHERE NAME_EN = 'OBSOLETE'  ;
-            
+
+            DELETE {{ this }}
+            WHERE col_r LIKE 'DO NOT USE%'  ;
+                        
             UPDATE {{ this }}
                 SET WSdefault = replace(WSdefault,'R-','R_')
             " 

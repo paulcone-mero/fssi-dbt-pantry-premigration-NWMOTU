@@ -93,6 +93,16 @@
             -- Update with business unit
 
             UPDATE  {{ this }} set BusUnitDesc = '{{ var('busunit')}}';
+
+            -- #8354 update with mapped work schdeules
+
+            UPDATE  {{ this }}
+                SET SF_Extcode = B.SF_ExtCode
+	            FROM {{ this }} A
+                    INNER JOIN {{ source('masterdatamigration','TL_WorkSchedules') }} B 
+                    ON A.WSCode = B.WSCode
+		        WHERE B.BusUnit = '{{ var('busunit')}}'
+
             " 
 )
 }}

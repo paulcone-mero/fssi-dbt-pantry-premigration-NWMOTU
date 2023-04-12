@@ -101,8 +101,7 @@
 	            FROM {{ this }} A
                     INNER JOIN {{ source('masterdatamigration','TL_WorkSchedules') }} B 
                     ON A.WSCode = B.WSCode
-		        WHERE B.BusUnit = '{{ var('busunit')}}'
-
+		        
             " 
 )
 }}

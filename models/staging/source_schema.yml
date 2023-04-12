@@ -32,6 +32,7 @@ sources:
     tables:
       - name: TL_Suburb_City
       - name: TL_CountryCodes
+      - name: TL_Component
       - name: TL_ClockingRecords
       - name: TL_AbsenceCodes
       - name: TL_Map_Positions

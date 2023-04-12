@@ -1,4 +1,5 @@
--- Work Schedules #8354 - map work schedules which do not exist in test migration
+-- Work Schedules #8354 - map work schedules for test migration only
+-- this table is not used for production migrations
 
 {{
   config(

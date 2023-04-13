@@ -6,8 +6,13 @@
             "
             DELETE {{ this }} where BusUnit = '{{ var('busunit')}}';
 
-            INSERT INTO {{ this }} (BusUnit, BusUnitName, SF_DeptName, Leave_SecMgr_PG_EmpID, Leave_SecMgr_FirstName, Leave_SecMgr_LastName)
-                SELECT * FROM TL_LeaveSecMgr_Src
+            INSERT INTO {{ this }} 
+                (BusUnit, BusUnitName, SF_DeptName, Leave_SecMgr_PG_EmpID, Leave_SecMgr_FirstName, Leave_SecMgr_LastName )
+            VALUES 
+                ('{{ var('busunit')}}', 'NWHOKI','Seafood','1265','Jordan','McLaren') ,
+           	    ('{{ var('busunit')}}', 'NWHOKI','Service Delicatessen','1265','Jordan','McLaren'),
+	            ('{{ var('busunit')}}', 'NWHOKI','Checkout','1439','Ngahuia','Maffey'), 
+	            ('{{ var('busunit')}}', 'NWHOKI','Bakery','8056','Craig','Sutherland')
                 ;
 
             UPDATE {{ this }} 
@@ -19,7 +24,6 @@
 		            FROM {{ this }} A INNER JOIN {{ ref('ex_Department')}} B
 		            ON A.SF_DeptName = B.SF_DeptName
                 ;
-
 
             UPDATE {{ this }} 
 	            SET PG_DeptCode = B.DepartmentCode
@@ -37,7 +41,6 @@
         		SET PG_DeptName = 'Service Delicatessen' WHERE PG_DeptName = 'Delicatessen'
                 ;
 
-
             " 
 )
 }}
@@ -53,5 +56,6 @@ SELECT
     * 
 FROM 
     stg_tl_leavesecmgr
--- where 
---     BusUnit = '{{ var('busunit')}}'
+-- WHERE 
+--     BusUNIT IN ( '{{ var('busunit')}}')
+	--order by BusUnitName;

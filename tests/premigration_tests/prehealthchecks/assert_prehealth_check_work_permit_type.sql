@@ -1,7 +1,7 @@
 -- Data Cleansing 
 -- Log a JIRA for any anomalies and assign to Payroll
 -- Make sure to exclude any clocking records for your market
--- Type of Work Permit must be Resident, Student or Work
+-- Type of Work Permit must be Resident, Student, Work, Accompany Spouse
 
 with test_employee as (
     select
@@ -18,7 +18,7 @@ with test_employee as (
 )
 
 SELECT 
-     'Type of Work Permit must be Resident, Student or Work' as comments
+     'Type of Work Permit must be Resident, Student, Work, Accompany Spouse' as comments
      , XTYPE as work_permit_type
     , employeecode
 FROM 
@@ -26,7 +26,7 @@ FROM
 WHERE 
     TerminationDate IS NULL 
     AND 
-    XTYPE NOT IN ('Resident', 'Student','Work') 
+    XTYPE NOT IN ('Resident', 'Student','Work', 'Accompany Spouse') 
     AND 
     XTYPE IS NOT NULL
     and

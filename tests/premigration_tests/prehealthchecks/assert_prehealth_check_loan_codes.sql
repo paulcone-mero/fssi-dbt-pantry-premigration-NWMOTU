@@ -49,6 +49,8 @@ AND
 AND 
     b.DeductionCode <> '730' -- uniform
 AND 
+    b.BALANCE <> 0 -- #8866
+AND
     NOT EXISTS (
                 SELECT 
                     c.DeductionCode 

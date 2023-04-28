@@ -1,4 +1,4 @@
--- 29/04/2023 (ab) #8947 Add code H to valid work schedule selection
+-- 29/04/2023 (AB) #8947 Add code H to valid work schedule selection
 
 -- For each employee, extract profiled hours for MARKET (exclude clocking records)
  {{

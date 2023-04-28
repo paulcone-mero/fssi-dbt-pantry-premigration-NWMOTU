@@ -1,3 +1,5 @@
+-- 29/04/2023 (ab) #8947 Add code H to valid work schedule selection
+
 -- For each employee, extract profiled hours for MARKET (exclude clocking records)
  {{
   config(
@@ -68,7 +70,7 @@
             AND PayType = 'Waged' AND (WSExtCode LIKE 'R%' OR WSExtCode LIKE 'S%' OR WSExtCode LIKE 'T%'  
             OR WSExtCode LIKE 'V%'  OR WSExtCode LIKE 'Y%' OR WSExtCode LIKE 'U%' OR WSExtCode LIKE 'W%'
             OR WSExtCode LIKE 'A%' OR WSExtCode LIKE 'B%' OR WSExtCode LIKE 'D%' OR WSExtCode LIKE 'E%'
-            OR WSExtCode LIKE 'G%');
+            OR WSExtCode LIKE 'G%' OR WSExtCode LIKE 'H%');
 
             -- Update Employee with work schedule code for - Salaried Full Time - Code F or P 
 

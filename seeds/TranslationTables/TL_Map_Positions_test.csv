@@ -1,35 +1,62 @@
 WAP_PositionDesc,PositionDesc_New
-Assistant Bakery Manager,Bakery Assistant Manager
 Apprentice Baker,Bakery Apprentice
 Apprentice Butcher,Butchery Apprentice
+Assistant Bakery Manager,Bakery Assistant Manager
+Assistant Butchery Manager,Butchery Assistant Manager
 Assistant Butchery Manager,Butchery Assistant Manager
 Assistant Checkout Manager,Checkout Assistant Manager
+Assistant Deli Manager,Delicatessen Assistant Manager
 Assistant Deli Manager,Delicatessen Assistant Manager
 ASSISTANT GROCERY MANAGER,Grocery Assistant Manager
 Assistant Produce Manager,Produce Assistant Manager
 ASSISTANT PRODUCE MANAGER,Produce Assistant Manager
 Assistant Service Deli Manager,Delicatessen Assistant Manager
+Assistant Supervisor,Checkout Assistant Supervisor
+Butcher Apprentice,Butchery Apprentice
 BUTCHER ASSISTANT,Butchery Assistant
 BUTCHERS PACKER,Butchery Packer
 Cafe Assistant Manager ,Cafeteria Assistant
-Checkout 2IC, Checkout Assistant Manager
+Checkout 2IC,Checkout Assistant Manager
+Checkout Assistant,Checkout Operator
 Chilled and Frozens Manager,Dairy/Freezer Manager
+Compliance Supervisor,Compliance Administrator
 Customer Service Assistant,Customer Services Assistant
+Customer Service Packer,Checkout Packer
+Dairy/Freezer Assistant,Chilled and Frozen Assistant
+Deli & Seafood Manager,Deli / Seafood Manager
+Deli 2IC,Delicatessen Assistant Manager
 Deli Assistant,Delicatessen Assistant
 DELI ASSISTANT,Delicatessen Assistant
 Deli Manager,Delicatessen Manager
 Delicatessen Supervisor,Deli Supervisor
-Deli & Seafood Manager,Deli / Seafood Manager
+Dry Foods Manager,Dry Goods Manager
+Dry Goods Ops Manager,Dry Goods Operations Manager
+Floral Assistant,Florist
+Floral Manager,Florist Manager
+Fresh Foods Ops Manager,Fresh Foods Manager
 Frozen Assistant,Frozen Foods Assistant
+Gourmet Meat Supervisor,Butcher
 Grocery Storeperson,Grocery Storeman
-NIGHT FILL MANAGER,Nightfill Manager
+Hardware Manager,Hardware Supervisor
+Head Storeperson, Senior Storeperson
+Liquor Assistant (Beer),Liquor Assistant
+Liquor Assistant (Wine),Liquor Assistant
 Night Fill Assistant,Night Fill Person
+NIGHT FILL MANAGER,Nightfill Manager
+Online Assistant,Online Sales Assistant
+Online Sales Assistant,Produce Assistant Manager
 Proprietor,Working Proprietor
+Retail Duty Manager,Duty Manager
+SAP Inventory Controller,Inventory Controller
 SAP Manager,SAP Systems Manager
+Scan Coordinator,Scanning Coordinator
 Scanning Coordinator,Scanning Co-Ordinator
 Senior Grocery Assistant,Grocery Senior
+Service Deli  Manager,Delicatessen Manager
 Service Deli Assistant,Deli Assistant
-Service DeliManager,Delicatessen Manager
 Service Deli Supervisor,Deli Supervisor
 Store Compliance Manager,Compliance Manager
 Storeroom Manager,Storeroom & Inventory Manager
+Wine Manager,Liquor Manager
+Working Proprietor 2,Working Proprietor
+Working Proprietor.2,Working Proprietor

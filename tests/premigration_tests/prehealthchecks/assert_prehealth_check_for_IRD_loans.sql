@@ -1,4 +1,4 @@
---check for pay global Employee Status Codes
+-- 2/05/2023  (AB) #9073 - correct records being selected
 
 
 with test_stg_employee as (
@@ -31,6 +31,16 @@ from
 	ON a.EmployeeCode = b.EmployeeCode
 where
     a.TerminationDate IS NULL 
+and 
+    B.REPAYAMOUNT <> 0.00 
+and 
+    B.BALANCE <> 0 
+and 
+    B.LoanReasonCode = 'IRD' 
+and 
+    B.DeductionCode is not null 
+and 
+    B.BankAccount <> ''
 and
 not exists ( 
              select 

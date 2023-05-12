@@ -1,3 +1,4 @@
+-- 12/05/2023 (AB) #9072 - correct record select to report ong
 -- Check each employee has an active appointment
 
 with test_employee as (
@@ -28,12 +29,18 @@ SELECT
     , 'Correct in PayGlobal' as ActionReqd
 FROM 
     test_employee a
-INNER JOIN 
-    test_appointment b
-on 
-    a.EmployeeCode = b.EmployeeCode
+-- INNER JOIN test_appointment b on a.EmployeeCode = b.EmployeeCode
 where 
     a.TerminationDate IS NULL 
+AND NOT EXISTS
+	(SELECT 
+        EmployeeCode 
+    FROM 
+        test_appointment b 
+	WHERE 
+        a.EmployeeCode = b.EmployeeCode
+	AND 
+        (b.Active = '1' or b.ExpiryDate IS NULL)		
 AND NOT EXISTS 
     (SELECT  
         PG_EmpID_Clock 
@@ -44,3 +51,4 @@ AND NOT EXISTS
     and 
        BusUnit = '{{ var("busunit")}}'
                 )
+    )

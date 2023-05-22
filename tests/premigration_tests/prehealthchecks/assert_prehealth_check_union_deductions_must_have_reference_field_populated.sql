@@ -24,7 +24,8 @@ with test_employee as (
 )
 
 SELECT 
-    'Union Deductions must have the Reference field populated' as comments
+    'Union Deductions must have the Reference field populated' as Observation
+    , 'Will default to Initial + Surname' AS 'Action to be taken'
     , A.EmployeeCode
     , A.DeductionCode
     , A.BankReference

@@ -25,6 +25,7 @@ SELECT
     , ParentLeave
     , ParentLvStartDate
     , ParentLvEndDate
+    , 'Post migration task' AS 'Action Required'
 FROM 
     test_employee b
 WHERE 

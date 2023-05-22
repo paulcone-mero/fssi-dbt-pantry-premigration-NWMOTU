@@ -23,7 +23,7 @@ with test_employee as (
 select 
     DISTINCT b.ALTableCode, 
     c.Description,
-      'Advise Payroll as codes other than CASUAL or PROFILED' as ActionReqd
+      'Advise Payroll as codes other than CASUAL, CASUAL-08% or PROFILED' as ActionReqd
 FROM 
     test_employee b
 INNER JOIN 
@@ -32,8 +32,9 @@ ON
     b.ALTableCode = c.ALTableCode
 WHERE 
     b.TERMINATIONDATE IS NULL
-	AND 
-    b.ALTableCode LIKE '%CASUAL%' AND b.ALTableCode <> 'PROFILED'
+	AND b.ALTableCode LIKE '%CASUAL%' 
+    AND b.ALTableCode LIKE '%CASUAL-08%' 
+    AND b.ALTableCode <> 'PROFILED'
     AND 
 	not exists ( 
                     select 

@@ -15,4 +15,8 @@ test_NextOfKin as (
 SELECT 'Missing phone number for emergency contact' as Comment,A.EmployeeCode, B.Relation, CONCAT(B.FirstNames,' ',B.LastName) as FullName
 	FROM test_employee A INNER JOIN test_NextOfKin B
 		ON A.EmployeeCode = B.EmployeeCode 	
-		WHERE A.TerminationDate IS NULL AND B.HomePhone IS NULL AND B.OfficePhone IS NULL AND B.MobilePhone IS NULL;
+		WHERE A.TerminationDate IS NULL 
+        AND B.Relation IS NOT NULL
+        AND B.HomePhone IS NULL 
+        AND B.OfficePhone IS NULL 
+        AND B.MobilePhone IS NULL;

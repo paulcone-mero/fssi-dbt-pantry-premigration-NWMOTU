@@ -33,7 +33,7 @@ FROM
 WHERE 
     TerminationDate IS NULL 
     AND 
-    XOTHER NOT IN ('Resident', 'Student','Work') 
+    XOTHER NOT IN ('Resident', 'Student','Work','Accompany Spouse','Working Holiday') 
     AND 
     XOTHER IS NOT NULL
     and

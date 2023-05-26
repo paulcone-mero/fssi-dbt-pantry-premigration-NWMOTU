@@ -1,7 +1,6 @@
+-- 26/05/2023 (AB) #9173 check for more than 6 alternate cost centres
+-- Alternate cost centre extract script will need to be adjusted
 -- Data Cleansing 
--- Log a JIRA for any anomalies and assign to Payroll
--- Make sure to exclude any clocking records for your market
--- More than 1 alternate cost centre distribution
 
 with test_employee as (
     select
@@ -25,10 +24,10 @@ with test_employee as (
 )
 
 SELECT 
-    'Employee with more than 1 alternate cost distribution' as comments
+    'Employee with more than 6 alternate cost distributions' as comments
     , A.EmployeeCode
     , COUNT(*) as CNT
-    ,'Add to SF as post migration task' AS 'Action Red'
+    ,'Will need to adjust alternate cost centre extract script' AS 'Action Red'
 FROM  
     test_perm_prop_costing A
 INNER JOIN 
@@ -53,4 +52,4 @@ WHERE
 GROUP BY 
     A.EmployeeCode
 HAVING 
-    COUNT(*) > 1
+    COUNT(*) > 6 -- #9173

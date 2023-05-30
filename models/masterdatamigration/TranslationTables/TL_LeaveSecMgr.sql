@@ -1,3 +1,4 @@
+-- 31/05/2023 (AB) #8841 - include business unit it select statement
 -- Leave Second Manager
 
 {{
@@ -23,23 +24,28 @@
             	SET SF_DeptCode = B.SF_DeptCode
 		            FROM {{ this }} A INNER JOIN {{ ref('ex_Department')}} B
 		            ON A.SF_DeptName = B.SF_DeptName
+                    WHERE BusUnit = '{{ var('busunit')}}'; --#8841
                 ;
 
             UPDATE {{ this }} 
 	            SET PG_DeptCode = B.DepartmentCode
 		        FROM {{ this }}  A 
 		        INNER JOIN {{ source('staging','employee')}} B ON A.Leave_SecMgr_PG_EmpID = B.EmployeeCode
+                WHERE BusUnit = '{{ var('busunit')}}'; --#8841
 		        ;
 
             UPDATE {{ this }} 
             	SET PG_DeptName = B.Description
 		        FROM {{ this }} A 
 		        INNER JOIN {{ source('staging','Department')}} B ON A.PG_DeptCode = B.DepartmentCode
+                WHERE BusUnit = '{{ var('busunit')}}'; --#8841
                 ;
 
            	UPDATE {{ this }} 
         		SET PG_DeptName = 'Service Delicatessen' WHERE PG_DeptName = 'Delicatessen'
                 ;
+
+            UPDATE {{ this }} SET Leave_SecMgr_SF_UserID = '' WHERE BusUnit = '{{ var('busunit')}}'; --#8841
 
             " 
 )

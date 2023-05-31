@@ -34,6 +34,8 @@ ON
 WHERE  
     EffectStartDate >= cast('{{ var('DM_GoLive_Start')}}' as date)
 	AND 
+    A.RateCode <> '1'
+    AND
         NOT EXISTS 
 			        (
                         SELECT 

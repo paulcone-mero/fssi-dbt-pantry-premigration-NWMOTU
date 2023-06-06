@@ -1,6 +1,5 @@
--- Data Cleansing 
--- Log a JIRA for any anomalies and assign to Payroll
--- Make sure to exclude any clocking records for your market
+-- 07/06/2023 (AB) #9211 Include Accompanying Spouse as valid option
+
 -- Type of Work Permit must be Resident, Student, Work, Accompany Spouse
 
 with test_employee as (
@@ -25,11 +24,14 @@ FROM
     test_employee b
 WHERE 
     TerminationDate IS NULL 
-    AND 
-    XTYPE NOT IN ('Resident', 'Student','Work', 'Accompany Spouse') 
-    AND 
-    XTYPE IS NOT NULL
-    and
+AND 
+-- #9211 - Include Accompanying Spouse as valid option
+    (
+        XTYPE NOT IN ('Resident', 'Student','Work', 'Accompany Spouse','Accompanying Spouse','Working Holiday') 
+	OR 
+	    (XTYPE IS NULL AND XOTHER IS NOT NULL)
+    )
+AND
 	not exists ( 
                     select 
                         PG_EmpID_Clock 

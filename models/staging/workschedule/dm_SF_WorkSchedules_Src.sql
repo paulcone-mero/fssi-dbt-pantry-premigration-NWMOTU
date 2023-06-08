@@ -37,7 +37,7 @@ SELECT
     cast(NULL as float) as COL_M,
     cast(NULL as float) as COL_N,
     cast(NULL as float) as COL_O,
-    cast(NULL as int) as COL_P,
+    cast(NULL as float) as COL_P,
     cast(NULL as varchar(16)) as COL_Q,
     cast(NULL as varchar(31)) as COL_R,
     cast(NULL as int) as COL_S,

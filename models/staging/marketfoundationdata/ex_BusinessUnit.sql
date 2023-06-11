@@ -15,5 +15,6 @@ SELECT
     , Status
     , LegalEntity
     , ParentBusinessUnit
+    , Region
 FROM 
     stg_mst_businessunit WHERE BusinessUnitCode = '{{ var('busunit')}}';

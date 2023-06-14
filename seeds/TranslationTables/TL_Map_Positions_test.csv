@@ -1,8 +1,12 @@
 WAP_PositionDesc,PositionDesc_New
+2IC Bakery Manager,Bakery Assistant Manager
+2IC Butchery Manager,Butchery Assistant Manager
+2IC Grocery Manager,Grocery Assistant Manager
+2IC Produce Manager,Produce Assistant Manager
 Apprentice Baker,Bakery Apprentice
 Apprentice Butcher,Butchery Apprentice
 Assistant Bakery Manager,Bakery Assistant Manager
-Assistant Butchery Manager,Butchery Apprentice
+Assistant Butchery Manager,Butchery Assistant Manager
 Assistant Checkout Manager,Checkout Assistant Manager
 Assistant Deli Manager,Delicatessen Assistant Manager
 ASSISTANT GROCERY MANAGER,Grocery Assistant Manager
@@ -10,6 +14,7 @@ Assistant Produce Manager,Produce Assistant Manager
 Assistant Service Deli Manager,Delicatessen Assistant Manager
 Assistant Supervisor,Checkout Assistant Supervisor
 Bakery Assistant / Cleaning,Bakery Assistant
+Brand Ambassador,Tasting and Sampling Assistant
 Butcher Apprentice,Butchery Apprentice
 BUTCHER ASSISTANT,Butchery Assistant
 BUTCHERS PACKER,Butchery Packer
@@ -18,48 +23,73 @@ Butchery Chicken Boner,Butchery Assistant
 Cafe Assistant Manager ,Cafeteria Assistant
 Checkout 2IC,Checkout Assistant Manager
 Checkout Assistant,Checkout Operator
+Checkout Operator Part Time,Checkout Operator
 Chilled and Frozens Manager,Dairy/Freezer Manager
+Chilled Food Manager,Chilled Manager
+Chilled Foods Manager,Chilled Manager
+Co Ambient Manager,Dry Goods Manager
+Co Ambient Manager #2,Grocery Manager
+Co Fresh Foods Mgr - Butchery,Butchery Manager
+Co Fresh Foods Mgr - Produce,Produce Manager
 Compliance Supervisor,Compliance Administrator
+Customer Service 2IC,Checkout Assistant Manager
 Customer Service Assistant,Customer Services Assistant
+Customer Service Manager,Checkout Manager
 Customer Service Packer,Checkout Packer
 Customer Service Supervisor,Checkout Supervisor
 Dairy/Freezer Assistant,Chilled and Frozen Assistant
 Deli & Seafood Manager,Deli / Seafood Manager
 Deli 2IC,Delicatessen Assistant Manager
 Deli Assistant,Delicatessen Assistant
+Deli Assistant Manager,Delicatessen Assistant Manager
 Deli Manager,Delicatessen Manager
+Deli Team Leader,Deli Supervisor
 Deli/ Seafood 2IC,Deli / Seafood 2IC
 Deli/ Seafood Manager,Deli / Seafood Manager
+Delicatessen 2IC,Delicatessen Assistant Manager
+Delicatessen Assistant,Deli Assistant
 Delicatessen Supervisor,Deli Supervisor
 Dry Foods Manager,Dry Goods Manager
 Dry Goods Buyer/Analyst,Dry Goods Buyer
 Dry Goods Operations Manager,Dry Goods Operations Mgr
 Dry Goods Ops Manager,Dry Goods Operations Manager
+Exterior Assistant,Trolley Assistant
 Floral Assistant,Florist
 Floral Manager,Florist Manager
+Food Safety Manager,Food Safety Mgr
 Fresh Fds Assistant-Bakery,Bakery Assistant
 Fresh Fds Assistant-Butchery ,Butchery Assistant
 Fresh Fds Assistant-Deli,Deli Assistant
 Fresh Fds Assistant-Produce,Produce Assistant
 Fresh Fds Assistant-Seafood,Seafood Assistant
+Fresh Foods Assistant,Deli Assistant
+Fresh Foods Evening Manager,Fresh Foods Manager
 Fresh Foods Ops Manager,Fresh Foods Manager
 Frozen Assistant,Frozen Foods Assistant
+Frozen Foods Assistant,Frozen Assistant
 Frozen Foods Asst. Manager,Assistant Chilled & Frozen Mgr
 Gourmet Meat Supervisor,Butcher
+Grocery / Night Fill Assistant,Grocery Assistant
+Grocery 2IC / SAP Manager,Grocery Assistant Manager
+Grocery Assistant/Duty Manager,Grocery Assistant
 Grocery Purchasing 2IC,Grocery Buyer
 Grocery Purchasing Manager,Senior Grocery Buyer
 Grocery Storeperson,Grocery Storeman
 Hardware Manager,General Merchandise Grocery Mg
+Head Barista,Cafe Senior Barista
 Head Storeperson,Senior Storeperson
 HR Coordinator,Administration - HR
+HR Recruitman Manager,HR Manager
 Inventory/Scan Co-Ordinator,Scanning Coordinator
+Inward Goods Supervisor,Inwards Goods Storeperson
 Inwards and Dry Gds Supervisor,Dry Goods Supervisor
 Liquor Assistant (Beer),Liquor Assistant
 Liquor Assistant (Wine),Liquor Assistant
 Maintenance Manager,Administration Manager
+Maintenance Pers,Maintenance Person
+Maintenance Person,Maintenance Assistant
 Morning Fill Manager 2,Morning Fill Manager
 Morning Fill Storeperson,Storeperson
-Night Fill Assistant,Night Fill Person
 NIGHT FILL MANAGER,Nightfill Manager
 Office & Compliance Manager,Office / Compliance Manager
 Office Cashier,Office Clerk
@@ -67,16 +97,19 @@ Online Assistant,Online Sales Assistant
 Online Sales Assistant,Produce Assistant Manager
 Owner,Working Proprietor
 Price and Inventory Coord,Inventory Coordinator
+Production Supervisor,Deli Supervisor
 Proprietor,Working Proprietor
 Retail Duty Manager,Duty Manager
 Retail Team Co-Manager,Grocery Manager
 Retail Team Co-Manager 2,Grocery Manager
+SAP Co-ordinator,SAP Coordinator
 SAP Inventory Controller,Inventory Controller
 SAP Manager,SAP Systems Manager
 Scan Coordinator,Scanning Coordinator
 Scanning Coordinator,Scanning Co-Ordinator
 Senior Grocery Assistant,Grocery Senior
 Service Deli  Manager,Delicatessen Manager
+Service Deli / Seafood Manager,Deli / Seafood Manager
 Service Deli Assistant,Deli Assistant
 Service Deli Supervisor,Deli Supervisor
 Store Assistant,Grocery Assistant
@@ -84,6 +117,7 @@ Store Compliance Manager,Compliance Manager
 Store/Admin/HR Manager,Administration Manager
 Storeroom Manager,Storeroom & Inventory Manager
 Supermarket Assistant,Dry Goods Assistant
+Supervisor Assistant,Checkout Supervisor
 Wine Manager,Liquor Manager
 Working Proprietor 2,Working Proprietor
 Working Proprietor.2,Working Proprietor

@@ -9,9 +9,9 @@ config-version: 2
 vars:
     
     DM_PayFreqWeekly: WK
-    PG_DATABASEName: PRE_NWASHB_220927
-    DM_DATABASEName: dbt_dm_nwashb_sep27
-    DM_MasterDBName: dbt_master_tst
+    PG_DATABASEName: PRE_NWASHB_220927        #PRE_NWASHB_220927
+    DM_DATABASEName: dbt_dm_nwashb_sep27      #dbt_dm_nwashb_sep27
+    DM_MasterDBName: dbt_master_tst           #DM_MASTER_PROD
     DM_Period0_Start: 20220919
     DM_Period0_End: 20220925
     DM_Period0_Event_Reason: DMPER0
@@ -20,7 +20,7 @@ vars:
     DM_GoLive_Event_Reason: DMGOLIVE
     DM_PG_StoreID: NWASHB
     busunit: 8025
-    minwage: 21.2000
+    minwage: 22.7000
     schema_name: pretest
     
         
@@ -61,17 +61,17 @@ models:
     staging:
       futuredatedleave:
       +materialized: table
-      +database: dbt_dm_nwashb_sep27 #DM_NWBELF_JUL25
+      +database: dbt_dm_nwashb_sep27      #dbt_dm_nwashb_sep27
       +schema: dbo #dbo
 
     masterdatamigration:
       +materialized: table
-      +database: dbt_master_tst #DM_MASTER_PROD
+      +database: dbt_master_tst     #DM_MASTER_PROD
       +schema: dbo #dbo
 
 seeds:
   PrePantry_Migration_Project:
-    +database: dbt_master_tst #DM_MASTER_PROD
+    +database: dbt_master_tst       #DM_MASTER_PROD
     +schema: dbo #dbo
     +column_types:
       SAPDeptCode: varchar(3)
@@ -88,7 +88,7 @@ tests:
   PrePantry_Migration_Project:
     +as_columnstore: False
     +store_failures: True
-    +database: dbt_master_tst
+    +database: dbt_master_tst       #DM_MASTER_PROD
     +schema: pretest
     +severity: warn  # all tests
     +post_hook: "select 'A' as comment into pretest.t_table"

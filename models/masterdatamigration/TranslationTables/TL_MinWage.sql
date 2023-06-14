@@ -7,7 +7,7 @@
             DELETE {{ this }} ;
 
             INSERT INTO {{ this }} (MinWage)
-                VALUES ( '21.2000') 
+                VALUES ( '22.7000') 
 
             " 
 )

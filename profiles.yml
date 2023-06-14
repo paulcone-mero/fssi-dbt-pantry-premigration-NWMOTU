@@ -7,7 +7,7 @@ PrePantry_Migration_Project:
         #driver: 'SQL Server native client 11.0' # (The ODBC Driver installed on your system)
         server: DVASHBSQLS03
         port: 1433
-        database: PRE_NWASHB_220927   #PRE_NWASHB_220927
+        database: PRE_NWMOTU_230531     #PRE_NWASHB_220927
         schema: dbo
         windows_login: True
         #authentication: ActiveDirectoryInteractive
@@ -25,6 +25,6 @@ PrePantry_Migration_Project:
         #driver: 'SQL Server native client 11.0' # (The ODBC Driver installed on your system)
         server: DVASHBSQLS03
         port: 1433
-        database: PRE_NWASHB_220927   #PRE_NWASHB_220927
+        database: PRE_NWASHB_220927     #PRE_NWASHB_220927
         schema: dbo
         windows_login: True  

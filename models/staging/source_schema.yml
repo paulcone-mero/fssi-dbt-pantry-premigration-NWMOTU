@@ -2,7 +2,7 @@ version: 2
 
 sources:
   - name: staging
-    database: PRE_NWASHB_220927       #PRE_NWASHB_220927
+    database: PRE_NWMOTU_230531       #PRE_NWASHB_220927
     schema: dbo
     tables:
       - name: position
@@ -59,12 +59,10 @@ sources:
         
 
   - name: finaldatamigration
-    database: dbt_dm_nwashb_sep27       #dbt_dm_nwashb_sep27
+    database: dbt_dm_nwmotu_may31       #dbt_dm_nwashb_sep27
     schema: dbo
     tables:
       - name: PGSAPdept
       - name: dm_SF_WorkSchedules_Src
-   
- 
 
     

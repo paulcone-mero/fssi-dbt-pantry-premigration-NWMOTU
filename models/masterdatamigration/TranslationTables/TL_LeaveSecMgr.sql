@@ -10,10 +10,12 @@
             INSERT INTO {{ this }} 
                 (BusUnit, BusUnitName, SF_DeptName, Leave_SecMgr_PG_EmpID, Leave_SecMgr_FirstName, Leave_SecMgr_LastName )
             VALUES 
-                ('{{ var('busunit')}}', 'NWHOKI','Seafood','1265','Jordan','McLaren') ,
-           	    ('{{ var('busunit')}}', 'NWHOKI','Service Delicatessen','1265','Jordan','McLaren'),
-	            ('{{ var('busunit')}}', 'NWHOKI','Checkout','1439','Ngahuia','Maffey'), 
-	            ('{{ var('busunit')}}', 'NWHOKI','Bakery','8056','Craig','Sutherland')
+                    ('{{ var('busunit')}}', 'NWMOTU','Butchery',                    '101975','Jocelyn',    'Canton') 
+                ,   ('{{ var('busunit')}}', 'NWMOTU','Checkout',                    '102061','Dani',    'Hedges')  
+                ,   ('{{ var('busunit')}}', 'NWMOTU','Checkout Click and Collect',  '102086','Joel',   'Wilson')
+                ,   ('{{ var('busunit')}}', 'NWMOTU','Dairy',                       '102289','Eli',     'Harris')
+                ,   ('{{ var('busunit')}}', 'NWMOTU','Service Delicatessen',        '102139','Nayane',   'De Camargo')
+                ,   ('{{ var('busunit')}}', 'NWMOTU','Grocery',                     '101748','Mitchell',     'Archibald')
                 ;
 
             UPDATE {{ this }} 

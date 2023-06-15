@@ -9,7 +9,7 @@
 
             INSERT {{ this }}
             (ColB,DivisionCode, DivisionName_US, DivisionName, DivisionName_GB, Status, HeadOfDivn, ParentDivision, ParentBusinessUnit, ColK)
-                VALUES ('1/01/1900','50000038', 'NW Ashburton', 'NW Ashburton','NW Ashburton','A', '', '', '{{ var('busunit')}}','Gregory Boock') ;
+                VALUES ('1/01/1900','50000061', 'NW Motueka', 'NW Motueka','NW Motueka','A', '', '', '{{ var('busunit')}}','Nicola Hollyer') ;
                         
             UPDATE {{ this }} SET ParentDivision = '' WHERE ParentDivision IS NULL;
             " 

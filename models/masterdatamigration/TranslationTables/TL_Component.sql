@@ -17,7 +17,7 @@
         
         -- #8833 replace hard-coded database name
             UPDATE {{ source('masterdatamigration','TL_Component') }} SET BaseCompGrp = '' where BaseCompGrp is null;
-            UPDATE {{ source('masterdatamigration','TL_Component') }}SET EndDatePayment = '1';
+            UPDATE {{ source('masterdatamigration','TL_Component') }} SET EndDatePayment = '1';
             UPDATE {{ source('masterdatamigration','TL_Component') }} SET CompExtCode = 'COOP';
             UPDATE {{ source('masterdatamigration','TL_Component') }} SET TaxTreat = '' where TaxTreat is null;
             UPDATE {{ source('masterdatamigration','TL_Component') }} SET SelfServDesc = '' where SelfServDesc is null;

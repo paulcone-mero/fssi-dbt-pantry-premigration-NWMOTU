@@ -1,4 +1,5 @@
 -- 29/04/2023 (AB) #8947 Add code H to valid work schedule selection
+-- 17/06/2023 (AB) #9285 Replace RX- with RX_
 
 -- For each employee, extract profiled hours for MARKET (exclude clocking records)
  {{
@@ -102,8 +103,8 @@
                 SET SF_Extcode = B.SF_ExtCode
 	            FROM {{ this }} A
                     INNER JOIN {{ source('masterdatamigration','TL_WorkSchedules') }} B 
-                    ON A.WSCode = B.WSCode
-		        
+                    ON A.WSCode = B.WSCode;
+		     
             " 
 )
 }}

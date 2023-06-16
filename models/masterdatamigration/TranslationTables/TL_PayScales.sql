@@ -14,8 +14,8 @@
                     ,  ( '{{ var('busunit')}}', 'NWMOTU', 'Permanent Part Time',     'Wages – Weekly',      'NZL/28', 'NZL/47', 'NZL/10/47/AWARD1',     'NZL/10/47/AWARD1/00', '', '')
                     ,  ( '{{ var('busunit')}}', 'NWMOTU', 'Executive Permanent FT',  'Salaried - Weekly',   'NZL/28', 'NZL/47', 'NZL/10/47/Salaried',   'NZL/10/47/Salaried/00', '', '')
                     ,  ( '{{ var('busunit')}}', 'NWMOTU', 'Executive Permanent FT',  'Wages – Weekly',      'NZL/28', 'NZL/47', 'NZL/10/47/AWARD1',     'NZL/10/47/AWARD1/00', '', '')
-                    ,  ( '{{ var('busunit')}}', 'NWMOTU', 'Executive',               'Salaried - Weekly',   'NZL/28', 'NZL/96', 'NZL/96/96/NOPS',       'NZL/96/96/NOPS/00', '', '99010')
-                    ,  ( '{{ var('busunit')}}', 'NWMOTU', 'Executive',               'Salaried - Weekly',   'NZL/28', 'NZL/96', 'NZL/96/96/NOPS',       'NZL/96/96/NOPS/00', '', '99011')
+                    ,  ( '{{ var('busunit')}}', 'NWMOTU', 'Executive',               'Executive',           'NZL/28', 'NZL/96', 'NZL/96/96/NOPS',       'NZL/96/96/NOPS/00', '', '99010')
+                    ,  ( '{{ var('busunit')}}', 'NWMOTU', 'Executive',               'Executive',           'NZL/28', 'NZL/96', 'NZL/96/96/NOPS',       'NZL/96/96/NOPS/00', '', '99011')
                     ;
             " 
 )

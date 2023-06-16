@@ -1,4 +1,5 @@
 -- 31/05/2023 (AB) #8841 - include business unit it select statement
+-- 17/06/2023 (AB) #9281 - SF_DeptName was being reset to '' after data loaded which was incorrect
 -- Leave Second Manager
 
 {{
@@ -19,7 +20,8 @@
                 ;
 
             UPDATE {{ this }} 
-                SET SF_DeptCode = '', SF_DeptName = '', Leave_SecMgr_SF_UserID = ''
+-- #9281                SET SF_DeptCode = '', SF_DeptName = '', Leave_SecMgr_SF_UserID = ''
+                SET SF_DeptCode = '', Leave_SecMgr_SF_UserID = ''
                 ;
 
             UPDATE {{ this }} 

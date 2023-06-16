@@ -31,6 +31,7 @@ INSERT INTO  {{ this }} (PG_AllowanceCode, PG_Description, SF_SubType, SF_Descri
 		 , ('NYD','New Years Day','3050','Alternative Days <12 mths')
 		 , ('OTAG','Otago Anniversary','3050','Alternative Days <12 mths')
 		 , ('QBD','Queens Birthday','3050','Alternative Days <12 mths')
+		 , ('QEII','QEII','3050','Alternative Days <12 mths')
 		 , ('REG','Regional Ann AH Paid','3050','Alternative Days <12 mths')
 		 , ('SICK','Sick Leave - Full Day','3020','Sick Leave')
 		 , ('SOU','Southland Anniversarys','3050','Alternative Days <12 mths')

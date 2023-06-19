@@ -25,6 +25,7 @@ Checkout 2IC,Checkout Assistant Manager
 Checkout Assistant,Checkout Operator
 Checkout Operator Part Time,Checkout Operator
 Chilled and Frozens Manager,Dairy/Freezer Manager
+Chilled Food Assistant Manager,Assistant Chilled & Frozen Mgr
 Chilled Food Manager,Chilled Manager
 Chilled Foods Manager,Chilled Manager
 Co Ambient Manager,Dry Goods Manager
@@ -43,7 +44,7 @@ Deli 2IC,Delicatessen Assistant Manager
 Deli Assistant,Delicatessen Assistant
 Deli Assistant Manager,Delicatessen Assistant Manager
 Deli Manager,Delicatessen Manager
-Deli Team Leader,Deli Supervisor
+Deli Team Leader,Deli Senior Supervisor
 Deli/ Seafood 2IC,Deli / Seafood 2IC
 Deli/ Seafood Manager,Deli / Seafood Manager
 Delicatessen 2IC,Delicatessen Assistant Manager
@@ -71,7 +72,7 @@ Frozen Foods Asst. Manager,Assistant Chilled & Frozen Mgr
 Gourmet Meat Supervisor,Butcher
 Grocery / Night Fill Assistant,Grocery Assistant
 Grocery 2IC / SAP Manager,Grocery Assistant Manager
-Grocery Assistant/Duty Manager,Grocery Assistant
+Grocery Assistant/Duty Manager,Duty Manager
 Grocery Purchasing 2IC,Grocery Buyer
 Grocery Purchasing Manager,Senior Grocery Buyer
 Grocery Storeperson,Grocery Storeman
@@ -117,7 +118,7 @@ Store Compliance Manager,Compliance Manager
 Store/Admin/HR Manager,Administration Manager
 Storeroom Manager,Storeroom & Inventory Manager
 Supermarket Assistant,Dry Goods Assistant
-Supervisor Assistant,Checkout Supervisor
+Supervisor Assistant,Checkout Assistant Supervisor
 Wine Manager,Liquor Manager
 Working Proprietor 2,Working Proprietor
 Working Proprietor.2,Working Proprietor

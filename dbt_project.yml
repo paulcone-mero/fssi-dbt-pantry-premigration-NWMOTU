@@ -9,14 +9,14 @@ config-version: 2
 vars:
     
     DM_PayFreqWeekly: WK
-    PG_DATABASEName: PRE_NWMOTU_230531        #PRE_NWASHB_220927
-    DM_DATABASEName: dbt_dm_nwmotu_may31      #dbt_dm_nwashb_sep27
+    PG_DATABASEName: PRE_NWMOTU_230609        #PRE_NWASHB_220927
+    DM_DATABASEName: dbt_dm_nwmotu_jun09      #dbt_dm_nwashb_sep27
     DM_MasterDBName: dbt_master_tst           #DM_MASTER_PROD
-    DM_Period0_Start: 20230522
-    DM_Period0_End: 20230528
+    DM_Period0_Start: 20230529
+    DM_Period0_End: 20230604
     DM_Period0_Event_Reason: DMPER0
-    DM_GoLive_Start: 20230529
-    DM_GoLive_End: 20230604
+    DM_GoLive_Start: 20230605
+    DM_GoLive_End: 20230611
     DM_GoLive_Event_Reason: DMGOLIVE
     DM_PG_StoreID: NWMOTU
     busunit: 8098
@@ -61,7 +61,7 @@ models:
     staging:
       futuredatedleave:
       +materialized: table
-      +database: dbt_dm_nwmotu_may31      #dbt_dm_nwashb_sep27
+      +database: dbt_dm_nwmotu_jun09      #dbt_dm_nwashb_sep27
       +schema: dbo #dbo
 
     masterdatamigration:

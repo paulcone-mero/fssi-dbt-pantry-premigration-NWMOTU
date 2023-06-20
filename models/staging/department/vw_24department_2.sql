@@ -10,7 +10,7 @@ with stg_ex_department as (
 )
 
 SELECT 
-    '01/01/1900' as effectiveStartDate
+    '01/01/2021' as effectiveStartDate
     ,SF_DeptCode as externalCode
     ,SF_DeptName_US as 'name.en_US'
     ,SF_DeptName as 'name.defaultValue'

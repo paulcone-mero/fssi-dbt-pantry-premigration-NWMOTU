@@ -24,9 +24,9 @@ with statements as (
 SELECT
     cast('1' as varchar(100)) as COL_A,
     cast(NULL as varchar(73)) as COL_B,
-    cast(NULL as varchar(73)) as WSdefault,
-    cast(NULL as varchar(73)) as Name_GB,
-    cast(NULL as varchar(73)) as Name_EN,
+    cast(NULL as varchar(256)) as WSdefault,
+    cast(NULL as varchar(256)) as Name_GB,
+    cast(NULL as varchar(256)) as Name_EN,
     cast(NULL as int) as COL_F,
     cast(NULL as varchar(16)) as StartDate,
     cast(NULL as varchar(16)) as COL_H,

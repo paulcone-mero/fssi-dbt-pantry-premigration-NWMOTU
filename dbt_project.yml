@@ -9,9 +9,9 @@ config-version: 2
 vars:
     
     DM_PayFreqWeekly: WK
-    PG_DATABASEName: PRE_NWMOTU_230609        #PRE_NWASHB_220927
-    DM_DATABASEName: dbt_dm_nwmotu_jun09      #dbt_dm_nwashb_sep27
-    DM_MasterDBName: dbt_master_tst           #DM_MASTER_PROD
+    PG_DATABASEName: DBT_Migration_Lab        
+    DM_DATABASEName: DBT_Migration_Lab      
+    DM_MasterDBName: DBT_Migration_Lab           
     DM_Period0_Start: 20230529
     DM_Period0_End: 20230604
     DM_Period0_Event_Reason: DMPER0
@@ -61,36 +61,36 @@ models:
     staging:
       futuredatedleave:
       +materialized: table
-      +database: dbt_dm_nwmotu_jun09      #dbt_dm_nwashb_sep27
+      +database: DBT_Migration_Lab      #dbt_dm_nwashb_sep27
       +schema: dbo #dbo
 
     masterdatamigration:
       +materialized: table
-      +database: dbt_master_tst     #DM_MASTER_PROD
+      +database: DBT_Migration_Lab     #DM_MASTER_PROD
       +schema: dbo #dbo
 
 seeds:
   PrePantry_Migration_Project:
-    +database: dbt_master_tst       #DM_MASTER_PROD
+    +database: DBT_Migration_Lab       #DM_MASTER_PROD
     +schema: dbo #dbo
     +column_types:
       SAPDeptCode: varchar(3)
     TranslationTables:
-      +database: dbt_master_tst       #DM_MASTER_PROD
+      +database: DBT_Migration_Lab       #DM_MASTER_PROD
       +column_types:
         Stat_Holiday_Act: varchar(50)
         Stat_Holiday_Obs: varchar(50)
         Regional_Holiday_Obs: varchar(50)
         Regional_Holiday_Obs_2: varchar(50)
     MappingTables:
-      +database: dbt_dm_nwmotu_jun09       #dbt_dm_nwashb_sep27
+      +database: DBT_Migration_Lab       #dbt_dm_nwashb_sep27
       +schema: dbo #dbo
 
 tests:
   PrePantry_Migration_Project:
     +as_columnstore: False
     +store_failures: True
-    +database: dbt_dm_nwmotu_jun09       #dbt_dm_nwashb_sep27
+    +database: DBT_Migration_Lab       #dbt_dm_nwashb_sep27
     +schema: pretest
     +severity: warn  # all tests
     +post_hook: "select 'A' as comment into pretest.t_table"

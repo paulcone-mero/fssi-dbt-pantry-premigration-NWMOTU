@@ -5,14 +5,14 @@ PrePantry_Migration_Project:
         type: sqlserver
         driver: 'ODBC Driver 17 for SQL Server' # (The ODBC Driver installed on your system)
         #driver: 'SQL Server native client 11.0' # (The ODBC Driver installed on your system)
-        server: DVASHBSQLS03
+        server: fde69s2dp0.database.windows.net
         port: 1433
-        database: PRE_NWMOTU_230609     #PRE_NWASHB_220927
+        database: DBT_Migration_Lab     #PRE_NWASHB_220927
         schema: dbo
-        windows_login: True
+        #windows_login: True
         #authentication: ActiveDirectoryInteractive
-        #user: adm_sparveen
-        #password: qaze571DCBGT678ujmkpl294MIJB
+        user: pc_lab_user
+        password: /_[~8c!qpL/2KEUL<H/
         #user: FOODSTUFF/adm_sparveen
         #password: qaze571DCBGT678ujmkpl294MIJB
         #user: FOODSTUFF/SAPCONMV1
@@ -23,8 +23,8 @@ PrePantry_Migration_Project:
         type: sqlserver
         driver: 'ODBC Driver 17 for SQL Server' # (The ODBC Driver installed on your system)
         #driver: 'SQL Server native client 11.0' # (The ODBC Driver installed on your system)
-        server: DVASHBSQLS03
+        server: fde69s2dp0.database.windows.net
         port: 1433
-        database: PRE_NWMOTU_230609     #PRE_NWASHB_220927
+        database: DBT_Migration_Lab     #PRE_NWASHB_220927
         schema: dbo
         windows_login: True  

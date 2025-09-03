@@ -1,5 +1,7 @@
 -- Business Unit
-
+-- Sample DBT Model 4th September 2025
+-- This model is to load data into BusinessUnit table in DWH
+-- This model will be run as part of master data migration
  {{
   config(
     post_hook=

@@ -1,0 +1,335 @@
+[0m15:16:39.427715 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000291DB1CE790>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000291DB1CCF50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000291DB1CE050>]}
+
+
+============================== 15:16:39.429730 | c012ffbb-8c0b-4228-872b-5a6ccdd7a5bb ==============================
+[0m15:16:39.429730 [info ] [MainThread]: Running with dbt=1.10.9
+[0m15:16:39.429730 [debug] [MainThread]: running dbt with arguments {'partial_parse': 'True', 'profiles_dir': 'C:\\Foodstuffs_pantry\\fssi-dbt-pantry-premigration-NWMOTU', 'send_anonymous_usage_stats': 'True', 'use_colors': 'True', 'cache_selected_only': 'False', 'target_path': 'None', 'warn_error': 'None', 'invocation_command': 'dbt compile', 'log_format': 'default', 'version_check': 'True', 'introspect': 'True', 'debug': 'False', 'printer_width': '80', 'fail_fast': 'False', 'no_print': 'None', 'empty': 'False', 'use_experimental_parser': 'False', 'quiet': 'False', 'log_cache_events': 'False', 'indirect_selection': 'eager', 'log_path': 'C:\\Foodstuffs_pantry\\fssi-dbt-pantry-premigration-NWMOTU\\logs', 'write_json': 'True', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])'}
+[0m15:16:40.570015 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'c012ffbb-8c0b-4228-872b-5a6ccdd7a5bb', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000291DCACD810>]}
+[0m15:16:40.632933 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'c012ffbb-8c0b-4228-872b-5a6ccdd7a5bb', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000291DB210410>]}
+[0m15:16:40.632933 [info ] [MainThread]: Registered adapter: sqlserver=1.9.0
+[0m15:16:41.056761 [debug] [MainThread]: checksum: 6543b8b248ceda473ef0d611849d5d909085b6b714afa9b515e9635faea7af23, vars: {}, profile: , target: , version: 1.10.9
+[0m15:16:41.748854 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m15:16:41.748854 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m15:16:41.796492 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'c012ffbb-8c0b-4228-872b-5a6ccdd7a5bb', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000291DB223F10>]}
+[0m15:16:42.072869 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Foodstuffs_pantry\fssi-dbt-pantry-premigration-NWMOTU\target\manifest.json
+[0m15:16:42.082936 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Foodstuffs_pantry\fssi-dbt-pantry-premigration-NWMOTU\target\semantic_manifest.json
+[0m15:16:42.186676 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'c012ffbb-8c0b-4228-872b-5a6ccdd7a5bb', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000291DCB24FD0>]}
+[0m15:16:42.186676 [info ] [MainThread]: Found 49 models, 166 data tests, 17 seeds, 46 sources, 512 macros
+[0m15:16:42.186676 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'c012ffbb-8c0b-4228-872b-5a6ccdd7a5bb', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000291DC8E14D0>]}
+[0m15:16:42.186676 [info ] [MainThread]: 
+[0m15:16:42.186676 [info ] [MainThread]: Concurrency: 1 threads (target='test')
+[0m15:16:42.186676 [info ] [MainThread]: 
+[0m15:16:42.199597 [debug] [MainThread]: Acquiring new sqlserver connection 'master'
+[0m15:16:42.215481 [debug] [ThreadPool]: Acquiring new sqlserver connection 'list_dbt_dm_nwmotu_jun09_pretest'
+[0m15:16:42.219480 [debug] [ThreadPool]: dbt-sqlserver
+[0m15:16:42.229021 [debug] [ThreadPool]: Using sqlserver connection "list_dbt_dm_nwmotu_jun09_pretest"
+[0m15:16:42.230036 [debug] [ThreadPool]: On list_dbt_dm_nwmotu_jun09_pretest: /* {"app": "dbt", "dbt_version": "1.10.9", "profile_name": "PrePantry_Migration_Project", "target_name": "test", "connection_name": "list_dbt_dm_nwmotu_jun09_pretest"} */
+USE [dbt_dm_nwmotu_jun09];
+    with base as (
+      select
+        DB_NAME() as [database],
+        t.name as [name],
+        SCHEMA_NAME(t.schema_id) as [schema],
+        'table' as table_type
+      from sys.tables as t with (nolock)
+      union all
+      select
+        DB_NAME() as [database],
+        v.name as [name],
+        SCHEMA_NAME(v.schema_id) as [schema],
+        'view' as table_type
+      from sys.views as v with (nolock)
+    )
+    select * from base
+    where [schema] like 'pretest'
+    
+    OPTION (LABEL = 'dbt-sqlserver');
+
+  
+[0m15:16:42.230689 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m15:16:42.230689 [debug] [ThreadPool]: sqlserver adapter: Using connection string: DRIVER={ODBC Driver 17 for SQL Server};SERVER=fde69s2dp0.database.windows.net,1433;Database=DBT_Migration_Lab;UID={pc_lab_user};PWD=***;encrypt=Yes;TrustServerCertificate=No;APP=dbt-sqlserver/1.9.0
+[0m15:16:42.784085 [debug] [ThreadPool]: sqlserver adapter: Connected to db: DBT_Migration_Lab
+[0m15:16:42.831954 [debug] [ThreadPool]: fabric adapter: Database error: ('42000', '[42000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]USE statement is not supported to switch between databases. Use a new connection to connect to a different database. (40508) (SQLExecDirectW)')
+[0m15:16:42.831954 [debug] [ThreadPool]: On list_dbt_dm_nwmotu_jun09_pretest: ROLLBACK
+[0m15:16:42.831954 [debug] [ThreadPool]: On list_dbt_dm_nwmotu_jun09_pretest: Close
+[0m15:16:42.831954 [debug] [ThreadPool]: fabric adapter: Error running SQL: macro list_relations_without_caching
+[0m15:16:42.831954 [debug] [ThreadPool]: fabric adapter: Rolling back transaction.
+[0m15:16:42.831954 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_dbt_dm_nwmotu_jun09_pretest, now list_dbt_master_tst_dbo)
+[0m15:16:42.848158 [debug] [ThreadPool]: dbt-sqlserver
+[0m15:16:42.848158 [debug] [ThreadPool]: Using sqlserver connection "list_dbt_master_tst_dbo"
+[0m15:16:42.848158 [debug] [ThreadPool]: On list_dbt_master_tst_dbo: /* {"app": "dbt", "dbt_version": "1.10.9", "profile_name": "PrePantry_Migration_Project", "target_name": "test", "connection_name": "list_dbt_master_tst_dbo"} */
+USE [dbt_master_tst];
+    with base as (
+      select
+        DB_NAME() as [database],
+        t.name as [name],
+        SCHEMA_NAME(t.schema_id) as [schema],
+        'table' as table_type
+      from sys.tables as t with (nolock)
+      union all
+      select
+        DB_NAME() as [database],
+        v.name as [name],
+        SCHEMA_NAME(v.schema_id) as [schema],
+        'view' as table_type
+      from sys.views as v with (nolock)
+    )
+    select * from base
+    where [schema] like 'dbo'
+    
+    OPTION (LABEL = 'dbt-sqlserver');
+
+  
+[0m15:16:42.848158 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m15:16:42.848158 [debug] [ThreadPool]: sqlserver adapter: Using connection string: DRIVER={ODBC Driver 17 for SQL Server};SERVER=fde69s2dp0.database.windows.net,1433;Database=DBT_Migration_Lab;UID={pc_lab_user};PWD=***;encrypt=Yes;TrustServerCertificate=No;APP=dbt-sqlserver/1.9.0
+[0m15:16:42.848158 [debug] [ThreadPool]: sqlserver adapter: Connected to db: DBT_Migration_Lab
+[0m15:16:42.880065 [debug] [ThreadPool]: fabric adapter: Database error: ('42000', '[42000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]USE statement is not supported to switch between databases. Use a new connection to connect to a different database. (40508) (SQLExecDirectW)')
+[0m15:16:42.892622 [debug] [ThreadPool]: On list_dbt_master_tst_dbo: ROLLBACK
+[0m15:16:42.892622 [debug] [ThreadPool]: On list_dbt_master_tst_dbo: Close
+[0m15:16:42.894639 [debug] [ThreadPool]: fabric adapter: Error running SQL: macro list_relations_without_caching
+[0m15:16:42.896154 [debug] [ThreadPool]: fabric adapter: Rolling back transaction.
+[0m15:16:42.898166 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_dbt_master_tst_dbo, now list_dbt_dm_nwmotu_jun09_dbo)
+[0m15:16:42.900174 [debug] [ThreadPool]: dbt-sqlserver
+[0m15:16:42.900174 [debug] [ThreadPool]: Using sqlserver connection "list_dbt_dm_nwmotu_jun09_dbo"
+[0m15:16:42.902180 [debug] [ThreadPool]: On list_dbt_dm_nwmotu_jun09_dbo: /* {"app": "dbt", "dbt_version": "1.10.9", "profile_name": "PrePantry_Migration_Project", "target_name": "test", "connection_name": "list_dbt_dm_nwmotu_jun09_dbo"} */
+USE [dbt_dm_nwmotu_jun09];
+    with base as (
+      select
+        DB_NAME() as [database],
+        t.name as [name],
+        SCHEMA_NAME(t.schema_id) as [schema],
+        'table' as table_type
+      from sys.tables as t with (nolock)
+      union all
+      select
+        DB_NAME() as [database],
+        v.name as [name],
+        SCHEMA_NAME(v.schema_id) as [schema],
+        'view' as table_type
+      from sys.views as v with (nolock)
+    )
+    select * from base
+    where [schema] like 'dbo'
+    
+    OPTION (LABEL = 'dbt-sqlserver');
+
+  
+[0m15:16:42.902180 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m15:16:42.902180 [debug] [ThreadPool]: sqlserver adapter: Using connection string: DRIVER={ODBC Driver 17 for SQL Server};SERVER=fde69s2dp0.database.windows.net,1433;Database=DBT_Migration_Lab;UID={pc_lab_user};PWD=***;encrypt=Yes;TrustServerCertificate=No;APP=dbt-sqlserver/1.9.0
+[0m15:16:42.902180 [debug] [ThreadPool]: sqlserver adapter: Connected to db: DBT_Migration_Lab
+[0m15:16:42.943867 [debug] [ThreadPool]: fabric adapter: Database error: ('42000', '[42000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]USE statement is not supported to switch between databases. Use a new connection to connect to a different database. (40508) (SQLExecDirectW)')
+[0m15:16:42.943867 [debug] [ThreadPool]: On list_dbt_dm_nwmotu_jun09_dbo: ROLLBACK
+[0m15:16:42.943867 [debug] [ThreadPool]: On list_dbt_dm_nwmotu_jun09_dbo: Close
+[0m15:16:42.943867 [debug] [ThreadPool]: fabric adapter: Error running SQL: macro list_relations_without_caching
+[0m15:16:42.943867 [debug] [ThreadPool]: fabric adapter: Rolling back transaction.
+[0m15:16:42.943867 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m15:16:42.943867 [debug] [MainThread]: Connection 'list_dbt_dm_nwmotu_jun09_dbo' was properly closed.
+[0m15:16:42.943867 [error] [MainThread]: Encountered an error:
+Database Error
+  ('42000', '[42000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]USE statement is not supported to switch between databases. Use a new connection to connect to a different database. (40508) (SQLExecDirectW)')
+[0m15:16:42.943867 [debug] [MainThread]: Command `dbt compile` failed at 15:16:42.943867 after 3.64 seconds
+[0m15:16:42.943867 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000291DB234E90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000291DD3E4690>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000291DB237410>]}
+[0m15:16:42.943867 [debug] [MainThread]: Flushing usage events
+[0m15:16:44.318220 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m15:16:51.766557 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000019D433A1E10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000019D433A12D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000019D433A17D0>]}
+
+
+============================== 15:16:51.782412 | 9c0cb89f-d29c-494e-843c-701e5482c6c0 ==============================
+[0m15:16:51.782412 [info ] [MainThread]: Running with dbt=1.10.9
+[0m15:16:51.782412 [debug] [MainThread]: running dbt with arguments {'partial_parse': 'True', 'static_parser': 'True', 'send_anonymous_usage_stats': 'True', 'use_colors': 'True', 'cache_selected_only': 'False', 'target_path': 'None', 'warn_error': 'None', 'invocation_command': 'dbt seed --select BusinessUnit_Src.csv', 'log_format': 'default', 'version_check': 'True', 'introspect': 'True', 'debug': 'False', 'log_cache_events': 'False', 'fail_fast': 'False', 'no_print': 'None', 'quiet': 'False', 'use_experimental_parser': 'False', 'empty': 'None', 'printer_width': '80', 'log_path': 'C:\\Foodstuffs_pantry\\fssi-dbt-pantry-premigration-NWMOTU\\logs', 'indirect_selection': 'eager', 'write_json': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'profiles_dir': 'C:\\Foodstuffs_pantry\\fssi-dbt-pantry-premigration-NWMOTU'}
+[0m15:16:52.919961 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '9c0cb89f-d29c-494e-843c-701e5482c6c0', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000019D42B61ED0>]}
+[0m15:16:52.958968 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '9c0cb89f-d29c-494e-843c-701e5482c6c0', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000019D423EB150>]}
+[0m15:16:52.958968 [info ] [MainThread]: Registered adapter: sqlserver=1.9.0
+[0m15:16:53.373830 [debug] [MainThread]: checksum: 6543b8b248ceda473ef0d611849d5d909085b6b714afa9b515e9635faea7af23, vars: {}, profile: , target: , version: 1.10.9
+[0m15:16:54.076839 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m15:16:54.076839 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m15:16:54.124371 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '9c0cb89f-d29c-494e-843c-701e5482c6c0', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000019D45501B50>]}
+[0m15:16:54.416402 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Foodstuffs_pantry\fssi-dbt-pantry-premigration-NWMOTU\target\manifest.json
+[0m15:16:54.432256 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Foodstuffs_pantry\fssi-dbt-pantry-premigration-NWMOTU\target\semantic_manifest.json
+[0m15:16:54.535041 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '9c0cb89f-d29c-494e-843c-701e5482c6c0', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000019D44F93210>]}
+[0m15:16:54.535041 [info ] [MainThread]: Found 49 models, 166 data tests, 17 seeds, 46 sources, 512 macros
+[0m15:16:54.535041 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '9c0cb89f-d29c-494e-843c-701e5482c6c0', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000019D44EAB610>]}
+[0m15:16:54.542957 [info ] [MainThread]: 
+[0m15:16:54.542957 [info ] [MainThread]: Concurrency: 1 threads (target='test')
+[0m15:16:54.546554 [info ] [MainThread]: 
+[0m15:16:54.546899 [debug] [MainThread]: Acquiring new sqlserver connection 'master'
+[0m15:16:54.550771 [debug] [ThreadPool]: Acquiring new sqlserver connection 'list_dbt_master_tst'
+[0m15:16:54.563798 [debug] [ThreadPool]: dbt-sqlserver
+[0m15:16:54.564846 [debug] [ThreadPool]: Using sqlserver connection "list_dbt_master_tst"
+[0m15:16:54.564846 [debug] [ThreadPool]: On list_dbt_master_tst: /* {"app": "dbt", "dbt_version": "1.10.9", "profile_name": "PrePantry_Migration_Project", "target_name": "test", "connection_name": "list_dbt_master_tst"} */
+USE [dbt_master_tst];
+    select  name as [schema]
+    from sys.schemas with (nolock) 
+    OPTION (LABEL = 'dbt-sqlserver');
+
+  
+[0m15:16:54.565846 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m15:16:54.565846 [debug] [ThreadPool]: sqlserver adapter: Using connection string: DRIVER={ODBC Driver 17 for SQL Server};SERVER=fde69s2dp0.database.windows.net,1433;Database=DBT_Migration_Lab;UID={pc_lab_user};PWD=***;encrypt=Yes;TrustServerCertificate=No;APP=dbt-sqlserver/1.9.0
+[0m15:16:55.093874 [debug] [ThreadPool]: sqlserver adapter: Connected to db: DBT_Migration_Lab
+[0m15:16:55.141751 [debug] [ThreadPool]: fabric adapter: Database error: ('42000', '[42000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]USE statement is not supported to switch between databases. Use a new connection to connect to a different database. (40508) (SQLExecDirectW)')
+[0m15:16:55.141751 [debug] [ThreadPool]: On list_dbt_master_tst: Close
+[0m15:16:55.141751 [debug] [ThreadPool]: fabric adapter: Error running SQL: macro list_schemas
+[0m15:16:55.141751 [debug] [ThreadPool]: fabric adapter: Rolling back transaction.
+[0m15:16:55.141751 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m15:16:55.141751 [debug] [MainThread]: Connection 'list_dbt_master_tst' was properly closed.
+[0m15:16:55.141751 [info ] [MainThread]: 
+[0m15:16:55.141751 [info ] [MainThread]: Finished running  in 0 hours 0 minutes and 0.59 seconds (0.59s).
+[0m15:16:55.141751 [error] [MainThread]: Encountered an error:
+Database Error
+  ('42000', '[42000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]USE statement is not supported to switch between databases. Use a new connection to connect to a different database. (40508) (SQLExecDirectW)')
+[0m15:16:55.141751 [debug] [MainThread]: Command `dbt seed` failed at 15:16:55.141751 after 3.48 seconds
+[0m15:16:55.141751 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000019D433A1710>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000019D45698E50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000019D45336DD0>]}
+[0m15:16:55.141751 [debug] [MainThread]: Flushing usage events
+[0m15:16:56.445688 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m15:18:17.339994 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000291197AE590>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000291197ADF90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000291197AE2D0>]}
+
+
+============================== 15:18:17.339994 | 8e8764b3-4680-4bea-8683-efcae3e3d686 ==============================
+[0m15:18:17.339994 [info ] [MainThread]: Running with dbt=1.10.9
+[0m15:18:17.339994 [debug] [MainThread]: running dbt with arguments {'partial_parse': 'True', 'static_parser': 'True', 'send_anonymous_usage_stats': 'True', 'version_check': 'True', 'cache_selected_only': 'False', 'target_path': 'None', 'use_colors': 'True', 'invocation_command': 'dbt seed --select BusinessUnit_Src.csv', 'log_format': 'default', 'warn_error': 'None', 'introspect': 'True', 'debug': 'False', 'printer_width': '80', 'fail_fast': 'False', 'no_print': 'None', 'use_experimental_parser': 'False', 'log_cache_events': 'False', 'quiet': 'False', 'empty': 'None', 'log_path': 'C:\\Foodstuffs_pantry\\fssi-dbt-pantry-premigration-NWMOTU\\logs', 'indirect_selection': 'eager', 'profiles_dir': 'C:\\Foodstuffs_pantry\\fssi-dbt-pantry-premigration-NWMOTU', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'write_json': 'True'}
+[0m15:18:18.586448 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '8e8764b3-4680-4bea-8683-efcae3e3d686', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002911AE10350>]}
+[0m15:18:18.642592 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '8e8764b3-4680-4bea-8683-efcae3e3d686', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000291187DB1D0>]}
+[0m15:18:18.643613 [info ] [MainThread]: Registered adapter: sqlserver=1.9.0
+[0m15:18:19.042829 [debug] [MainThread]: checksum: 6543b8b248ceda473ef0d611849d5d909085b6b714afa9b515e9635faea7af23, vars: {}, profile: , target: , version: 1.10.9
+[0m15:18:19.187156 [info ] [MainThread]: Unable to do partial parsing because a project config has changed
+[0m15:18:19.189420 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'partial_parser', 'label': '8e8764b3-4680-4bea-8683-efcae3e3d686', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000291187D8E50>]}
+[0m15:18:21.553287 [debug] [MainThread]: [[33mWARNING[0m]: Test 'test.PrePantry_Migration_Project.unique_my_first_dbt_model_id.16e066b321' (models\example\schema.yml) depends on a node named 'my_first_dbt_model' which is disabled
+[0m15:18:21.553287 [debug] [MainThread]: [[33mWARNING[0m]: Test 'test.PrePantry_Migration_Project.not_null_my_first_dbt_model_id.5fb22c2710' (models\example\schema.yml) depends on a node named 'my_first_dbt_model' which is disabled
+[0m15:18:21.553287 [debug] [MainThread]: [[33mWARNING[0m]: Test 'test.PrePantry_Migration_Project.unique_my_second_dbt_model_id.57a0f8c493' (models\example\schema.yml) depends on a node named 'my_second_dbt_model' which is disabled
+[0m15:18:21.553287 [debug] [MainThread]: [[33mWARNING[0m]: Test 'test.PrePantry_Migration_Project.not_null_my_second_dbt_model_id.151b76d778' (models\example\schema.yml) depends on a node named 'my_second_dbt_model' which is disabled
+[0m15:18:21.690943 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '8e8764b3-4680-4bea-8683-efcae3e3d686', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002911B7F2B90>]}
+[0m15:18:21.992546 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Foodstuffs_pantry\fssi-dbt-pantry-premigration-NWMOTU\target\manifest.json
+[0m15:18:22.002676 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Foodstuffs_pantry\fssi-dbt-pantry-premigration-NWMOTU\target\semantic_manifest.json
+[0m15:18:22.104031 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '8e8764b3-4680-4bea-8683-efcae3e3d686', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002911B9F3B10>]}
+[0m15:18:22.107169 [info ] [MainThread]: Found 49 models, 166 data tests, 17 seeds, 46 sources, 512 macros
+[0m15:18:22.107169 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '8e8764b3-4680-4bea-8683-efcae3e3d686', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002911B6DB9D0>]}
+[0m15:18:22.107169 [info ] [MainThread]: 
+[0m15:18:22.107169 [info ] [MainThread]: Concurrency: 1 threads (target='test')
+[0m15:18:22.107169 [info ] [MainThread]: 
+[0m15:18:22.116880 [debug] [MainThread]: Acquiring new sqlserver connection 'master'
+[0m15:18:22.120443 [debug] [ThreadPool]: Acquiring new sqlserver connection 'list_DBT_Migration_Lab'
+[0m15:18:22.126835 [debug] [ThreadPool]: dbt-sqlserver
+[0m15:18:22.126835 [debug] [ThreadPool]: Using sqlserver connection "list_DBT_Migration_Lab"
+[0m15:18:22.126835 [debug] [ThreadPool]: On list_DBT_Migration_Lab: /* {"app": "dbt", "dbt_version": "1.10.9", "profile_name": "PrePantry_Migration_Project", "target_name": "test", "connection_name": "list_DBT_Migration_Lab"} */
+USE [DBT_Migration_Lab];
+    select  name as [schema]
+    from sys.schemas with (nolock) 
+    OPTION (LABEL = 'dbt-sqlserver');
+
+  
+[0m15:18:22.126835 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m15:18:22.126835 [debug] [ThreadPool]: sqlserver adapter: Using connection string: DRIVER={ODBC Driver 17 for SQL Server};SERVER=fde69s2dp0.database.windows.net,1433;Database=DBT_Migration_Lab;UID={pc_lab_user};PWD=***;encrypt=Yes;TrustServerCertificate=No;APP=dbt-sqlserver/1.9.0
+[0m15:18:22.658634 [debug] [ThreadPool]: sqlserver adapter: Connected to db: DBT_Migration_Lab
+[0m15:18:22.711462 [debug] [ThreadPool]: SQL status: OK in 1.000 seconds
+[0m15:18:22.711462 [debug] [ThreadPool]: On list_DBT_Migration_Lab: Close
+[0m15:18:22.724746 [debug] [ThreadPool]: Acquiring new sqlserver connection 'list_DBT_Migration_Lab_pretest'
+[0m15:18:22.740743 [debug] [ThreadPool]: dbt-sqlserver
+[0m15:18:22.740743 [debug] [ThreadPool]: Using sqlserver connection "list_DBT_Migration_Lab_pretest"
+[0m15:18:22.740743 [debug] [ThreadPool]: On list_DBT_Migration_Lab_pretest: /* {"app": "dbt", "dbt_version": "1.10.9", "profile_name": "PrePantry_Migration_Project", "target_name": "test", "connection_name": "list_DBT_Migration_Lab_pretest"} */
+USE [DBT_Migration_Lab];
+    with base as (
+      select
+        DB_NAME() as [database],
+        t.name as [name],
+        SCHEMA_NAME(t.schema_id) as [schema],
+        'table' as table_type
+      from sys.tables as t with (nolock)
+      union all
+      select
+        DB_NAME() as [database],
+        v.name as [name],
+        SCHEMA_NAME(v.schema_id) as [schema],
+        'view' as table_type
+      from sys.views as v with (nolock)
+    )
+    select * from base
+    where [schema] like 'pretest'
+    
+    OPTION (LABEL = 'dbt-sqlserver');
+
+  
+[0m15:18:22.740743 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m15:18:22.740743 [debug] [ThreadPool]: sqlserver adapter: Using connection string: DRIVER={ODBC Driver 17 for SQL Server};SERVER=fde69s2dp0.database.windows.net,1433;Database=DBT_Migration_Lab;UID={pc_lab_user};PWD=***;encrypt=Yes;TrustServerCertificate=No;APP=dbt-sqlserver/1.9.0
+[0m15:18:22.740743 [debug] [ThreadPool]: sqlserver adapter: Connected to db: DBT_Migration_Lab
+[0m15:18:22.811658 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m15:18:22.820856 [debug] [ThreadPool]: On list_DBT_Migration_Lab_pretest: ROLLBACK
+[0m15:18:22.820856 [debug] [ThreadPool]: On list_DBT_Migration_Lab_pretest: Close
+[0m15:18:22.820856 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_DBT_Migration_Lab_pretest, now list_DBT_Migration_Lab_dbo)
+[0m15:18:22.820856 [debug] [ThreadPool]: dbt-sqlserver
+[0m15:18:22.820856 [debug] [ThreadPool]: Using sqlserver connection "list_DBT_Migration_Lab_dbo"
+[0m15:18:22.820856 [debug] [ThreadPool]: On list_DBT_Migration_Lab_dbo: /* {"app": "dbt", "dbt_version": "1.10.9", "profile_name": "PrePantry_Migration_Project", "target_name": "test", "connection_name": "list_DBT_Migration_Lab_dbo"} */
+USE [DBT_Migration_Lab];
+    with base as (
+      select
+        DB_NAME() as [database],
+        t.name as [name],
+        SCHEMA_NAME(t.schema_id) as [schema],
+        'table' as table_type
+      from sys.tables as t with (nolock)
+      union all
+      select
+        DB_NAME() as [database],
+        v.name as [name],
+        SCHEMA_NAME(v.schema_id) as [schema],
+        'view' as table_type
+      from sys.views as v with (nolock)
+    )
+    select * from base
+    where [schema] like 'dbo'
+    
+    OPTION (LABEL = 'dbt-sqlserver');
+
+  
+[0m15:18:22.820856 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m15:18:22.836808 [debug] [ThreadPool]: sqlserver adapter: Using connection string: DRIVER={ODBC Driver 17 for SQL Server};SERVER=fde69s2dp0.database.windows.net,1433;Database=DBT_Migration_Lab;UID={pc_lab_user};PWD=***;encrypt=Yes;TrustServerCertificate=No;APP=dbt-sqlserver/1.9.0
+[0m15:18:22.836808 [debug] [ThreadPool]: sqlserver adapter: Connected to db: DBT_Migration_Lab
+[0m15:18:22.911570 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m15:18:22.911570 [debug] [ThreadPool]: On list_DBT_Migration_Lab_dbo: ROLLBACK
+[0m15:18:22.917204 [debug] [ThreadPool]: On list_DBT_Migration_Lab_dbo: Close
+[0m15:18:22.917204 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '8e8764b3-4680-4bea-8683-efcae3e3d686', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002911B7F0290>]}
+[0m15:18:22.917204 [debug] [MainThread]: On master: COMMIT
+[0m15:18:22.948719 [debug] [Thread-1 (]: Began running node seed.PrePantry_Migration_Project.BusinessUnit_Src
+[0m15:18:22.948719 [info ] [Thread-1 (]: 1 of 1 START seed file dbo.BusinessUnit_Src .................................... [RUN]
+[0m15:18:22.948719 [debug] [Thread-1 (]: Acquiring new sqlserver connection 'seed.PrePantry_Migration_Project.BusinessUnit_Src'
+[0m15:18:22.948719 [debug] [Thread-1 (]: Began compiling node seed.PrePantry_Migration_Project.BusinessUnit_Src
+[0m15:18:22.948719 [debug] [Thread-1 (]: Began executing node seed.PrePantry_Migration_Project.BusinessUnit_Src
+[0m15:18:22.996249 [debug] [Thread-1 (]: Using sqlserver connection "seed.PrePantry_Migration_Project.BusinessUnit_Src"
+[0m15:18:22.997257 [debug] [Thread-1 (]: On seed.PrePantry_Migration_Project.BusinessUnit_Src: /* {"app": "dbt", "dbt_version": "1.10.9", "profile_name": "PrePantry_Migration_Project", "target_name": "test", "node_id": "seed.PrePantry_Migration_Project.BusinessUnit_Src"} */
+
+    create table "DBT_Migration_Lab"."dbo"."BusinessUnit_Src" ("ColA" int,"ColB" varchar(16),"BusinessUnitCode" int,"BusinessUnitName" varchar(23),"BusinessUnitName_US" varchar(23),"BusinessUnitName_GB" varchar(23),"Status" varchar(16),"LegalEntity" varchar(16),"ParentBusinessUnit" int,"Region" varchar(16))
+  
+[0m15:18:22.997257 [debug] [Thread-1 (]: Opening a new connection, currently in state init
+[0m15:18:22.998256 [debug] [Thread-1 (]: sqlserver adapter: Using connection string: DRIVER={ODBC Driver 17 for SQL Server};SERVER=fde69s2dp0.database.windows.net,1433;Database=DBT_Migration_Lab;UID={pc_lab_user};PWD=***;encrypt=Yes;TrustServerCertificate=No;APP=dbt-sqlserver/1.9.0
+[0m15:18:22.998256 [debug] [Thread-1 (]: sqlserver adapter: Connected to db: DBT_Migration_Lab
+[0m15:18:23.059361 [debug] [Thread-1 (]: SQL status: OK in 0.000 seconds
+[0m15:18:23.075173 [debug] [Thread-1 (]: Inserting batches of 209 records
+[0m15:18:23.091014 [debug] [Thread-1 (]: Using sqlserver connection "seed.PrePantry_Migration_Project.BusinessUnit_Src"
+[0m15:18:23.091014 [debug] [Thread-1 (]: On seed.PrePantry_Migration_Project.BusinessUnit_Src: 
+          insert into "DBT_Migration_Lab"."dbo"."BusinessUnit_Src" ("ColA", "ColB", "BusinessUnitCode", "BusinessUnitName", "BusinessUnitName_US", "BusinessUnitName_GB", "Status", "LegalEntity", "ParentBusinessUnit", "Region") values
+          (?,?,?,?,?,?,?,?,?,?),(?,?,?,?,?,?,?,?,?,?),(?,?,?,?,?,?,?,?,?,?),(?,?,?,?,?,?,?,?,?,?),(?,?,?,?,?,?,?,?,?,?),(?,?,?,?,?,?,?,?,?,?),(?,?,?,?,?,?,?,?,?,?),(?,?,?,?,?,?,?,?,?,?),(?,?,?,?,?,?,?,?,?,?),(?,?,?,?,?,?,?,?,?,?),(?,?,?,?,?,?,?,?,?,?),(?,?,?,?,?,?,?,?,?,?),(?,...
+[0m15:18:23.295842 [debug] [Thread-1 (]: SQL status: OK in 0.000 seconds
+[0m15:18:23.342615 [debug] [Thread-1 (]: Writing runtime SQL for node "seed.PrePantry_Migration_Project.BusinessUnit_Src"
+[0m15:18:23.360700 [debug] [Thread-1 (]: On seed.PrePantry_Migration_Project.BusinessUnit_Src: COMMIT
+[0m15:18:23.362705 [debug] [Thread-1 (]: On seed.PrePantry_Migration_Project.BusinessUnit_Src: Close
+[0m15:18:23.370625 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '8e8764b3-4680-4bea-8683-efcae3e3d686', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002911BB5CA10>]}
+[0m15:18:23.370625 [info ] [Thread-1 (]: 1 of 1 OK loaded seed file dbo.BusinessUnit_Src ................................ [[32mINSERT 39[0m in 0.41s]
+[0m15:18:23.370625 [debug] [Thread-1 (]: Finished running node seed.PrePantry_Migration_Project.BusinessUnit_Src
+[0m15:18:23.370625 [debug] [MainThread]: On master: COMMIT
+[0m15:18:23.370625 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m15:18:23.370625 [debug] [MainThread]: Connection 'list_DBT_Migration_Lab' was properly closed.
+[0m15:18:23.370625 [debug] [MainThread]: Connection 'list_DBT_Migration_Lab_dbo' was properly closed.
+[0m15:18:23.370625 [debug] [MainThread]: Connection 'seed.PrePantry_Migration_Project.BusinessUnit_Src' was properly closed.
+[0m15:18:23.370625 [info ] [MainThread]: 
+[0m15:18:23.370625 [info ] [MainThread]: Finished running 1 seed in 0 hours 0 minutes and 1.25 seconds (1.25s).
+[0m15:18:23.378786 [debug] [MainThread]: Command end result
+[0m15:18:23.476643 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Foodstuffs_pantry\fssi-dbt-pantry-premigration-NWMOTU\target\manifest.json
+[0m15:18:23.492638 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Foodstuffs_pantry\fssi-dbt-pantry-premigration-NWMOTU\target\semantic_manifest.json
+[0m15:18:23.492638 [debug] [MainThread]: Wrote artifact RunExecutionResult to C:\Foodstuffs_pantry\fssi-dbt-pantry-premigration-NWMOTU\target\run_results.json
+[0m15:18:23.492638 [info ] [MainThread]: 
+[0m15:18:23.492638 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m15:18:23.492638 [info ] [MainThread]: 
+[0m15:18:23.508536 [info ] [MainThread]: Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=1
+[0m15:18:23.508536 [debug] [MainThread]: Command `dbt seed` succeeded at 15:18:23.508536 after 6.28 seconds
+[0m15:18:23.508536 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000029112E15D50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000029112E15CD0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002911979A210>]}
+[0m15:18:23.508536 [debug] [MainThread]: Flushing usage events
+[0m15:18:24.921820 [debug] [MainThread]: An error was encountered while trying to flush usage events
